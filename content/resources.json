@@ -17,6 +17,13 @@
       ]
     },
     {
+      "title": "Careers",
+      "description": "Put your skills to work.",
+      "items": [
+        { "title": "Elevate", "text": "The district's placement cell: internships and work opportunities with partner organisations.", "url": "/events/elevate", "icon": "briefcase", "featured": true }
+      ]
+    },
+    {
       "title": "Learn",
       "description": "Grow what you know about Rotaract.",
       "items": [
@@ -28,7 +35,8 @@
       "description": "Assets for posts, posters and presentations.",
       "items": [
         { "title": "District logo", "text": "Rotaract District 3142 logo in SVG.", "url": "media/brand/rotaract-3142-logo.svg", "icon": "download", "download": true },
-        { "title": "Ekatra 3142 anthem", "text": "The official district anthem as an MP3.", "url": "media/audio/ekatra-3142-anthem.mp3", "icon": "music", "download": true }
+        { "title": "Ekatra 3142 anthem", "text": "The official district anthem as an MP3.", "url": "media/audio/ekatra-3142-anthem.mp3", "icon": "music", "download": true },
+        { "title": "Anthem on Spotify", "text": "Stream Ekatra 3142, the district anthem, on Spotify.", "url": "https://open.spotify.com/track/5XLzpNyXVbpemJGjOUVzVJ", "icon": "spotify" }
       ]
     }
   ]

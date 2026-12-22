@@ -467,6 +467,8 @@ a.pill:hover { background: rgba(255, 255, 255, .13); }
 .ehero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(36px, 6vw, 90px); align-items: center; }
 .ehero .chip { margin-bottom: 22px; }
 .ehero__full { margin-top: 14px; font-family: var(--font-serif); font-style: italic; font-size: clamp(1.4rem, 2.4vw, 2rem); color: var(--cran-300); line-height: 1.2; }
+.ehero__note { display: flex; align-items: flex-start; gap: 8px; max-width: 46ch; margin-top: 18px; color: rgba(255, 255, 255, .7); font-size: .92rem; line-height: 1.5; }
+.ehero__note svg { flex: none; margin-top: 3px; color: var(--cran-300); }
 .ehero__media {
     position: relative; overflow: hidden; border-radius: 30px; aspect-ratio: 4 / 5; width: min(100%, calc(70svh * .8)); justify-self: end;
     box-shadow: 0 50px 120px -40px rgba(212, 28, 104, .5), 0 0 0 1px rgba(255, 255, 255, .08);
@@ -774,22 +776,34 @@ html:not(.js) .book__page--left, html:not(.js) .book__face--back, html:not(.js) 
 .phero:has(.phero__below) .phero__title { font-size: clamp(2.8rem, 6vw, 5.4rem); }
 
 /* ---------------------------------------------------------------- team fan: portraits like prints on a desk
-   Each card sits at slot --t (0 in the middle, -1/+1 either side, ...). --p goes 0 → 1 as the section scrolls in
-   (site.js), spreading the stack into a fan; --dx/--dy hold where a card was dragged to. */
+   Rows of prints, as many as the screen needs (parts.mjs works out each card's place for three screen sizes).
+   In its row a card sits at slot --t (0 in the middle, -1/+1 either side, half steps when the row is even);
+   --row is its row. --p goes 0 → 1 as the section scrolls in (site.js), spreading the one pile into the rows;
+   --dx/--dy hold where a card was dragged to. Cards are sized so the prints in a row only just overlap. */
 .fan {
-    --n: var(--count); --p: 1; --w: clamp(150px, 17vw, 250px);
-    --arc-step: 6px; --tilt-step: 4deg; --edge: 1.3; --fan-gutter: 48px; --max-spread: 170px;
-    --arc: calc((var(--n) - 1) * (var(--n) - 1) / 4 * var(--arc-step));
-    position: relative; overflow-x: clip;
+    --n: var(--per-l); --rows: var(--rows-l); --p: 1;
+    --arc-step: 5px; --tilt-step: 3deg; --edge: 1.2; --fan-gutter: 48px; --overlap: .97; --w-min: 96px; --w-max: 220px;
+    --cap: 66px; --row-gap: 22px;
+    position: relative; overflow-x: clip; container-type: inline-size;
 }
 .js .fan { --p: 0; }
-.fan__deck { container-type: inline-size; position: relative; height: calc(var(--w) * 1.17 + 112px + var(--arc)); }
+.fan__deck {
+    /* card width: the row fills the section, each print covering a little of the next */
+    --w: clamp(var(--w-min), calc((100cqw - var(--fan-gutter)) / (var(--edge) + var(--overlap) * (var(--n) - 1))), var(--w-max));
+    --row-h: calc(var(--w) * 7 / 6 + var(--cap));
+    --arc: calc((var(--n) - 1) * (var(--n) - 1) / 4 * var(--arc-step));
+    container-type: inline-size; position: relative;
+    height: calc(30px + var(--rows) * var(--row-h) + (var(--rows) - 1) * var(--row-gap) + var(--arc) + 20px);
+}
 .fan__card {
-    --spread: min(var(--max-spread), calc((100cqw - var(--w) * var(--edge) - var(--fan-gutter)) / max(1, var(--n) - 1)));
-    position: absolute; left: 50%; top: 30px; z-index: var(--z); width: var(--w); margin: 0 0 0 calc(var(--w) / -2);
+    --t: var(--tl); --row: var(--rl); --t2: calc(var(--t) * var(--t));
+    --spread: min(calc(var(--w) * .96), calc((100cqw - var(--w) * var(--edge) - var(--fan-gutter)) / max(1, var(--n) - 1)));
+    --step: calc(var(--row-h) + var(--row-gap));
+    position: absolute; left: 50%; top: calc(30px + (var(--rows) - 1) / 2 * var(--step)); z-index: var(--zl);
+    width: var(--w); margin: 0 0 0 calc(var(--w) / -2);
     padding: 8px 8px 0; border-radius: 18px; background: #fffdf9; color: var(--ink);
     box-shadow: 0 26px 54px -26px rgba(11, 10, 18, .65), 0 2px 8px rgba(11, 10, 18, .14);
-    translate: calc(var(--t) * var(--spread) * var(--p) + var(--dx, 0px)) calc(var(--t2) * var(--arc-step) * var(--p) + var(--dy, 0px) + var(--lift, 0px));
+    translate: calc(var(--t) * var(--spread) * var(--p) + var(--dx, 0px)) calc(((var(--row) - (var(--rows) - 1) / 2) * var(--step) + var(--t2) * var(--arc-step)) * var(--p) + var(--dy, 0px) + var(--lift, 0px));
     rotate: calc(var(--t) * var(--tilt-step) * var(--p) + var(--jit) + var(--tilt, 0deg));
     transition: translate .7s var(--ease-out), rotate .7s var(--ease-out), scale .4s var(--ease-out), box-shadow .4s;
     cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
@@ -819,10 +833,18 @@ html:not(.js) .book__page--left, html:not(.js) .book__face--back, html:not(.js) 
 }
 .fan__reset:hover { opacity: 1; }
 .fan__reset[hidden] { display: none; }
+@media (max-width: 900px) {
+    .fan { --n: var(--per-m); --rows: var(--rows-m); --fan-gutter: 32px; }
+    .fan__card { --t: var(--tm); --row: var(--rm); z-index: var(--zm); }
+}
 @media (max-width: 640px) {
-    /* phones: five prints, the outer ones may tuck slightly past the screen edge */
-    .fan { --n: min(5, var(--count)); --w: 140px; --edge: .95; --fan-gutter: 0px; --arc-step: 4px; --tilt-step: 5deg; }
-    .fan__card--extra { display: none; }
+    /* phones: smaller prints, name only (the role would be cut short) */
+    .fan { --n: var(--per-s); --rows: var(--rows-s); --fan-gutter: 20px; --edge: 1.1; --arc-step: 3px; --tilt-step: 2.5deg; --cap: 46px; --row-gap: 14px; --w-min: 66px; }
+    .fan__card { --t: var(--ts); --row: var(--rs); z-index: var(--zs); padding: 6px 6px 0; border-radius: 14px; }
+    .fan__photo { border-radius: 9px; }
+    .fan__card figcaption { padding: 8px 2px 10px; }
+    .fan__card strong { font-size: clamp(.62rem, calc(var(--w) * .135), .8rem); line-height: 1.2; letter-spacing: -.02em; }
+    .fan__card span { display: none; }
 }
 
 .tcard { display: grid; gap: 16px; }

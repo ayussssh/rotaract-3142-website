@@ -57,6 +57,9 @@ function load(contentDir, name, report, fallback) {
 
 const asList = value => Array.isArray(value) ? value : value == null || value === "" ? [] : [value];
 const text = value => typeof value === "string" ? value.trim() : value == null ? "" : String(value);
+// An initiative's one-sentence summary is a caption on cards and in heroes, so it drops its full stop ("Teaching and
+// mentoring children in need"). A summary of two or more sentences keeps its punctuation, and so does an ellipsis.
+const caption = value => /[.!?]\s/.test(value) || value.endsWith("..") ? value : value.replace(/\.$/, "");
 
 function requireText(obj, key, where, report) {
     const value = text(obj?.[key]);
@@ -140,10 +143,14 @@ export function loadContent(contentDir, {drive = null} = {}) {
             ...event, slug, title,
             url: `/events/${slug}`,
             category: text(event.category) || "Initiative",
-            summary: requireText(event, "summary", where, report),
+            summary: caption(requireText(event, "summary", where, report)),
             description: asList(event.description).length ? asList(event.description) : [text(event.summary)],
             image, imageAlt: text(event.imageAlt) || title,
             albumUrl: text(event.albumUrl),
+            highlightsUrl: text(event.highlightsUrl),
+            websiteUrl: text(event.websiteUrl),
+            whatsappUrl: text(event.whatsappUrl),
+            whatsappNote: text(event.whatsappNote),
             facts: asList(event.facts).filter(f => f?.label && f?.value != null),
             showInHero: event.showInHero !== false && !!image,
         };

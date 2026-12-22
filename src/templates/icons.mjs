@@ -15,6 +15,7 @@ const PATHS = {
     pause: '<path d="M8 5v14M16 5v14" stroke-width="3.2"/>',
     mail: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/>',
     phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+    whatsapp: '<path d="M3.5 20.5 4.8 16A8.6 8.6 0 1 1 8 19.3z"/><path d="M9.2 8.3c-.4 2.9 3.3 6.6 6.3 6.3l.9-1.5-2-1.1-1 .8a5 5 0 0 1-2.5-2.5l.8-1-1.1-2z"/>',
     instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/>',
     linkedin: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16.5M8 7.6v.1M12 16.5v-6M12 13c0-1.8 1.1-2.7 2.4-2.7s2.4.9 2.4 2.7v3.5"/>',
     x: '<path d="M4 4h4.6L20 20h-4.6zM19.6 4l-6.4 7.2M4.4 20l6.4-7.2"/>',
@@ -47,6 +48,7 @@ const PATHS = {
     link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/>',
     copy: '<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/>',
     check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+    spotify: '<circle cx="12" cy="12" r="9"/><path d="M7.4 9.5c3-1 6.7-.7 9.3.9M7.9 12.6c2.5-.8 5.4-.5 7.6.8M8.5 15.6c1.9-.6 4.1-.4 5.8.6"/>',
     music: '<path d="M9 18V5.5l11-2v12.5"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
     image: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>',
     box: '<path d="M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/>',
@@ -70,6 +72,7 @@ export const icon = (name, {size = 20, className = "", label = ""} = {}) => raw(
 export const socialIcon = platform => {
     const key = String(platform ?? "").toLowerCase();
     if (key.includes("insta")) return "instagram";
+    if (key.includes("whats")) return "whatsapp";
     if (key.includes("linked")) return "linkedin";
     if (key === "x" || key.includes("twitter")) return "x";
     if (key.includes("face")) return "facebook";

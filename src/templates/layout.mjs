@@ -158,6 +158,7 @@ function footer(ctx) {
         ${site.contact.email ? html`<a href="mailto:${site.contact.email}">${site.contact.email}</a>` : ""}
         ${site.contact.phone ? html`<a href="tel:${site.contact.phone.replace(/\s+/g, "")}">${site.contact.phone}</a>` : ""}
         <a href="/contact">Contact page</a>
+        ${site.anthem.spotifyUrl ? html`<a href="${safeUrl(site.anthem.spotifyUrl)}" target="_blank" rel="noopener">Anthem on Spotify</a>` : ""}
         ${site.anthem.file ? html`<button class="footer__anthem" type="button" data-anthem-toggle>
           <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           <span data-anthem-label>Play the anthem</span>

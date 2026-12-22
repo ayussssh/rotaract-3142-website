@@ -160,24 +160,44 @@ export const teamStory = (team, council) => md(team.intro.text
     .replace(/\{year\}/g, council.yearLabel)
     .replace(/\{council\}/g, council.name || "the council"));
 
+// Most portraits in one row of the fan: wide screens, tablets (≤ 900px), phones (≤ 640px)
+const FAN_ROW = {l: 8, m: 6, s: 4};
+
 /**
  * Portraits as prints on a desk: they fan out as the section scrolls in, and any of them can be dragged on top.
- * The first member sits on top in the middle, the next ones alternate left and right. Up to 9 (5 on phones).
+ * Everyone with a photo is shown, in as many rows as the screen needs (rows split as evenly as possible).
+ * The first person of each row sits in its middle, the next ones alternate left and right, so the first member
+ * of the list is in the middle of the top row. Each print lies on the one to its left, covering only that one's
+ * right edge, so every name (which starts at the left) stays readable.
  * decorative: the same people are listed right below (Team page), so screen readers skip the photos.
  */
-export function teamFan(members, {max = 9, decorative = false, label = "The core team"} = {}) {
-    const people = members.filter(m => m.photo).slice(0, max);
+export function teamFan(members, {decorative = false, label = "The core team"} = {}) {
+    const people = members.filter(m => m.photo);
     if (people.length < 2) return "";
+    // A short list (up to 9) stays one row on wide screens
+    const layouts = Object.entries(FAN_ROW).map(([size, most]) => {
+        const max = size === "l" && people.length <= 9 ? 9 : most;
+        const rows = Math.ceil(people.length / max), base = Math.floor(people.length / rows), extra = people.length % rows;
+        const spots = [];
+        for (let row = 0, start = 0; row < rows; row++) {
+            const count = base + (row < extra ? 1 : 0);
+            Array.from({length: count}, (_, j) => j - (count - 1) / 2)
+                .sort((a, b) => Math.abs(a) - Math.abs(b) || a - b)
+                .forEach((t, k) => { spots[start + k] = {t, row, z: 100 - row * 20 + Math.round(t * 2)}; });
+            start += count;
+        }
+        return {size, rows, per: base + (extra ? 1 : 0), spots};
+    });
     const cards = people.map((m, k) => {
-        const t = k === 0 ? 0 : k % 2 ? -(k + 1) / 2 : k / 2;
-        const z = 100 - Math.abs(t) * 2 - (t < 0 ? 1 : 0);
         const jitter = (((k * 37) % 7) - 3) * 0.7;
-        return html`<figure class="fan__card${k >= 5 ? " fan__card--extra" : ""}" style="--t:${t};--t2:${t * t};--z:${z};--jit:${jitter.toFixed(1)}deg">
-      <div class="fan__photo">${img(m.photo, {alt: decorative ? "" : `${m.prefix} ${m.name}`.trim(), sizes: "(max-width: 640px) 140px, (min-width: 1471px) 250px, (min-width: 883px) 17vw, 150px"})}</div>
+        const place = layouts.map(({size, spots}) => `--t${size}:${spots[k].t};--r${size}:${spots[k].row};--z${size}:${spots[k].z}`).join(";");
+        return html`<figure class="fan__card" style="${place};--jit:${jitter.toFixed(1)}deg">
+      <div class="fan__photo">${img(m.photo, {alt: decorative ? "" : `${m.prefix} ${m.name}`.trim(), sizes: "(max-width: 640px) 26vw, (max-width: 900px) 18vw, (min-width: 1700px) 220px, 13vw"})}</div>
       <figcaption><strong>${m.name}</strong><span>${m.role}</span></figcaption>
     </figure>`;
     });
-    return html`<div class="fan" data-fan style="--count:${people.length}">
+    const grid = layouts.map(({size, rows, per}) => `--per-${size}:${per};--rows-${size}:${rows}`).join(";");
+    return html`<div class="fan" data-fan style="${grid}">
   <div class="fan__deck"${decorative ? raw(` aria-hidden="true"`) : html` role="group" aria-label="${label}"`}>
     ${cards}
   </div>

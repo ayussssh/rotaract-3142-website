@@ -86,7 +86,7 @@ In `team.json`, inside the council for that year:
 - `group` must be one of the names in `"groups"` at the top of the file. These power the filter buttons on the Team page.
 - Members show in the order you list them, so put the DRR first.
 - `name` on the council (for example `"Council 58"`) is optional.
-- The first 9 members with a photo also appear as a fan of photo cards on the home page and the Team page (5 on phones).
+- Every member with a photo also appears as a fan of photo cards on the home page and the Team page: two rows of 8 on a computer, four rows of 4 on a phone (the rows adjust to the number of people). The first member in the list sits in the middle of the top row, so keep the DRR first.
   The first member sits on top in the middle, so list the DRR first. Visitors can drag the cards around.
 
 The heading and short text beside those photos are in `"intro"` at the top of `team.json`.
@@ -153,6 +153,18 @@ For files in `content/media/`:
 Each initiative in `events.json` has an `"albumUrl"`. Paste a Google Drive **folder** link (or Google Photos album) there and a
 "View photo album" button appears on that initiative's page. Drive folder links are fine here, because it is a link, not an image.
 
+Each initiative also has a `"highlightsUrl"`: paste the share link of its Instagram story highlight there and a "Watch highlights"
+button appears on its page. You can delete the tracking bit at the end of a shared link (everything after `story_media_id=…`).
+Leave it empty and the page links to the district's Instagram profile instead.
+
+An initiative with its own WhatsApp group (Drop of Hope has one for blood requests and donors) can add `"whatsappUrl"` (the
+group's invite link; delete anything after `?`) and `"whatsappNote"` (one sentence on who the group is for). The page then leads
+with a "Join the WhatsApp group" button, shows the note under the buttons, and lists the group under "At a glance". If the
+invite link is reset in WhatsApp, the old one stops working, so update it here too.
+
+An initiative with its own website (Elevate has a Google Site) can add `"websiteUrl"`: its page then leads with a
+"Visit <title>" button and lists "Website" under "At a glance".
+
 ### Add an event date
 
 `events.json` → `"calendar"` (copy `_example_calendar_entry`):
@@ -183,7 +195,8 @@ Each initiative in `events.json` has an `"albumUrl"`. Paste a Google Drive **fol
 - `category` makes the filter buttons on the Initiatives page.
 - `summary` is the line under the name on every card and in the home page slideshow. Keep it to one short sentence of
   under about 55 characters (6 to 9 words), so it is never cut off on phones; the check warns above 60. The longer
-  story goes in `description`.
+  story goes in `description`. Leave off the full stop: it reads as a caption ("Teaching and mentoring children in
+  need"), and the site removes a final full stop anyway so every card matches.
 - `fullForm` (optional) is what an acronym stands for, such as "Rotaract Initiative for Sports Excellence" for R.I.S.E.
   It shows on the initiative's own page and in search. Leave it empty when the name is not an acronym.
 - `description` is a list of paragraphs.
@@ -262,7 +275,7 @@ A misspelt name is reported by the check, and a default icon is used meanwhile.
 
 ### Site-wide details
 
-`site.json` holds the email, phone, social accounts, the Pranali link, the join form, the anthem file, the words in the pink scrolling band (`"marquee"`), SEO keywords, the share image (`seo.defaultImage`, 1200 × 630) and the Google Analytics id (`analytics.ga4MeasurementId`, for example `"G-XXXXXXX"`).
+`site.json` holds the email, phone, social accounts, the Pranali link, the join form, the anthem file and its Spotify link (`anthem.spotifyUrl`, shown on the About page, in the footer and on Resources), the words in the pink scrolling band (`"marquee"`), SEO keywords, the share image (`seo.defaultImage`, 1200 × 630) and the Google Analytics id (`analytics.ga4MeasurementId`, for example `"G-XXXXXXX"`).
 
 ---
 

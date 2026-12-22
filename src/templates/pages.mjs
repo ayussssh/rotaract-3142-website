@@ -217,7 +217,7 @@ ${about.ekatra ? html`<section class="section section--ink">
     <p class="eyebrow eyebrow--dark">Our identity</p>
     <h2 class="ekatra__title">${accent(about.ekatra.title)}</h2>
     <p class="ekatra__text">${about.ekatra.text}</p>
-    <div class="ekatra__actions">${anthemButton(site, "Listen to the anthem")}${site.anthem.file ? html`<a class="alink alink--dark" href="/${site.anthem.file}" download><span>Download MP3</span>${icon("download", {size: 16})}</a>` : ""}</div>
+    <div class="ekatra__actions">${anthemButton(site, "Listen to the anthem")}${site.anthem.spotifyUrl ? html`<a class="alink alink--dark" href="${safeUrl(site.anthem.spotifyUrl)}" target="_blank" rel="noopener"><span>Listen on Spotify</span>${icon("spotify", {size: 16})}</a>` : ""}${site.anthem.file ? html`<a class="alink alink--dark" href="/${site.anthem.file}" download><span>Download MP3</span>${icon("download", {size: 16})}</a>` : ""}</div>
   </div>
 </section>` : ""}
 
@@ -340,10 +340,16 @@ export function eventPage(ctx, event) {
       ${event.fullForm ? html`<p class="ehero__full">${event.fullForm}</p>` : ""}
       <p class="phero__lead">${event.summary}</p>
       <div class="phero__actions">
-        ${event.albumUrl ? html`<a class="btn btn--primary btn--lg" href="${safeUrl(event.albumUrl)}" target="_blank" rel="noopener" data-magnetic>${icon("image", {size: 18})} View photo album</a>` : ""}
-        ${dates.length ? html`<a class="btn ${event.albumUrl ? "btn--ghost-dark" : "btn--primary"} btn--lg" href="#dates">Upcoming dates</a>` : ""}
+        ${[
+          event.websiteUrl && {href: safeUrl(event.websiteUrl), icon: "globe", label: `Visit ${event.title}`, external: true},
+          event.whatsappUrl && {href: safeUrl(event.whatsappUrl), icon: "whatsapp", label: "Join the WhatsApp group", external: true},
+          event.albumUrl && {href: safeUrl(event.albumUrl), icon: "image", label: "View photo album", external: true},
+          event.highlightsUrl && {href: safeUrl(event.highlightsUrl), icon: "instagram", label: "Watch highlights", external: true},
+          dates.length && {href: "#dates", label: "Upcoming dates"},
+        ].filter(Boolean).map((a, k) => html`<a class="btn ${k ? "btn--ghost-dark" : "btn--primary"} btn--lg" href="${a.href}"${a.external ? raw(' target="_blank" rel="noopener"') : ""}${k ? "" : raw(" data-magnetic")}>${a.icon ? icon(a.icon, {size: 18}) : ""} ${a.label}</a>`)}
         <a class="btn btn--ghost-dark btn--lg" href="/events">${icon("arrow-left", {size: 18})} All initiatives</a>
       </div>
+      ${event.whatsappUrl && event.whatsappNote ? html`<p class="ehero__note">${icon("whatsapp", {size: 16})} ${event.whatsappNote}</p>` : ""}
     </div>
     <figure class="ehero__media">
       ${event.image ? img(event.image, {alt: event.imageAlt, sizes: "(min-width: 1024px) 40vw, 92vw", eager: true, style: `view-transition-name: ev-${event.slug}`})
@@ -363,8 +369,10 @@ export function eventPage(ctx, event) {
         <li><span>Hosted by</span>${ctx.data.site.name}</li>
       </ul>
       <div class="article__links">
+        ${event.websiteUrl ? html`<a href="${safeUrl(event.websiteUrl)}" target="_blank" rel="noopener">${icon("globe", {size: 16})} Website</a>` : ""}
+        ${event.whatsappUrl ? html`<a href="${safeUrl(event.whatsappUrl)}" target="_blank" rel="noopener">${icon("whatsapp", {size: 16})} WhatsApp group</a>` : ""}
         ${event.albumUrl ? html`<a href="${safeUrl(event.albumUrl)}" target="_blank" rel="noopener">${icon("image", {size: 16})} Photo album</a>` : ""}
-        ${instagram ? html`<a href="${safeUrl(instagram.url)}" target="_blank" rel="noopener">${icon("instagram", {size: 16})} Highlights on Instagram</a>` : ""}
+        ${event.highlightsUrl || instagram ? html`<a href="${safeUrl(event.highlightsUrl || instagram.url)}" target="_blank" rel="noopener">${icon("instagram", {size: 16})} ${event.highlightsUrl ? "Highlights on Instagram" : "Follow us on Instagram"}</a>` : ""}
         <a href="/contact">${icon("handshake", {size: 16})} Partner with this initiative</a>
       </div>
     </aside>
@@ -386,7 +394,7 @@ ${ctaPanel(ctx, {title: "Be part of the *next one*."})}
 `;
     return documentShell(ctx, {
         path: event.url, title: `${event.title}${event.fullForm && event.fullForm !== event.title ? ` (${event.fullForm})` : ""}`,
-        description: truncate(`${event.summary} ${mdText(event.description)}`),
+        description: truncate(`${event.summary}${/[.!?]$/.test(event.summary) ? "" : "."} ${mdText(event.description)}`),
         image: event.image, imageAlt: event.imageAlt, type: "article",
         jsonld: [seo.breadcrumbs(ctx.data, trail), ...dates.map(e => seo.eventSchema(ctx.data, e))],
         preload: event.image ? preloadImage(event.image, "(min-width: 1024px) 40vw, 92vw") : "",

@@ -14,15 +14,17 @@
   "region": ["Thane", "Navi Mumbai", "Kalyan", "Dombivli", "Bhiwandi", "Ambernath", "Ulhasnagar", "Badlapur"],
 
   "contact": {
-    "email": "contact@rotaract3142.org",
+    "email": "rotaract3142@gmail.com",
     "phone": "",
-    "formUrl": ""
+    "formUrl": "https://forms.gle/2YwxUzrX1Nrm1vJz7"
   },
 
   "social": [
-    { "platform": "Instagram", "handle": "@rotaract_3142", "url": "https://www.instagram.com/rotaract_3142/" },
+    { "platform": "Instagram", "handle": "@rotaract3142", "url": "https://www.instagram.com/rotaract3142/" },
     { "platform": "LinkedIn", "handle": "Rotaract District 3142", "url": "https://www.linkedin.com/company/rotaract-district-3142/" },
-    { "platform": "X", "handle": "@rotaract_3142", "url": "https://x.com/rotaract_3142" }
+    { "platform": "X", "handle": "@Rotaract_3142", "url": "https://x.com/Rotaract_3142" },
+    { "platform": "Facebook", "handle": "rotaract3142", "url": "https://www.facebook.com/rotaract3142" },
+    { "platform": "YouTube", "handle": "@Rotaract3142", "url": "https://www.youtube.com/@Rotaract3142" }
   ],
 
   "links": {
@@ -42,12 +44,13 @@
   "anthem": {
     "title": "Ekatra 3142",
     "subtitle": "Official district anthem",
-    "file": "media/audio/ekatra-3142-anthem.mp3"
+    "file": "media/audio/ekatra-3142-anthem.mp3",
+    "spotifyUrl": "https://open.spotify.com/track/5XLzpNyXVbpemJGjOUVzVJ"
   },
 
   "seo": {
     "defaultImage": "media/brand/og-default.jpg",
-    "twitterHandle": "@rotaract_3142",
+    "twitterHandle": "@Rotaract_3142",
     "googleSiteVerification": "",
     "keywords": ["Rotaract District 3142", "Rotaract 3142", "Ekatra 3142", "Rotaract Thane", "Rotaract Navi Mumbai", "Rotaract Kalyan", "Rotaract clubs near me", "youth volunteering Thane", "Rotary International youth"]
   },
