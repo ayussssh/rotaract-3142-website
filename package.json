@@ -1,0 +1,16 @@
+{
+  "name": "rotaract3142-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website of Rotaract District 3142 (Ekatra 3142). All content lives in content/; no code changes needed to update it.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node serve.mjs",
+    "check": "node build.mjs --check",
+    "build": "node build.mjs",
+    "deploy": "node build.mjs && firebase deploy --only hosting"
+  }
+}

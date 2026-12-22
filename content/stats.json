@@ -1,0 +1,8 @@
+{
+  "items": [
+    { "value": 2000, "suffix": "+", "label": "Members registered" },
+    { "value": 50, "suffix": "+", "label": "Clubs" },
+    { "value": 10000, "suffix": "+", "label": "Happy faces" },
+    { "value": 20000, "suffix": "+", "label": "Lives changed" }
+  ]
+}

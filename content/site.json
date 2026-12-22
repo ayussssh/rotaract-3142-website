@@ -1,0 +1,62 @@
+{
+  "name": "Rotaract District 3142",
+  "shortName": "RID 3142",
+  "nickname": "Ekatra 3142",
+  "url": "https://rotaract3142.org",
+  "tagline": "A youth organization that gives the next generation a platform to discover themselves.",
+  "description": "Rotaract District 3142 (Ekatra 3142) brings together 50+ Rotaract clubs and 2,000+ young leaders across Thane, Navi Mumbai, Kalyan, Dombivli, Bhiwandi, Ambernath, Ulhasnagar and Badlapur. Fellowship through service.",
+  "motto": "Fellowship through Service",
+  "marquee": ["Fellowship through Service", "Ekatra 3142", "Service Above Self", "Ekatra means together"],
+  "parentOrganization": {
+    "name": "Rotary International",
+    "url": "https://www.rotary.org"
+  },
+  "region": ["Thane", "Navi Mumbai", "Kalyan", "Dombivli", "Bhiwandi", "Ambernath", "Ulhasnagar", "Badlapur"],
+
+  "contact": {
+    "email": "contact@rotaract3142.org",
+    "phone": "",
+    "formUrl": ""
+  },
+
+  "social": [
+    { "platform": "Instagram", "handle": "@rotaract_3142", "url": "https://www.instagram.com/rotaract_3142/" },
+    { "platform": "LinkedIn", "handle": "Rotaract District 3142", "url": "https://www.linkedin.com/company/rotaract-district-3142/" },
+    { "platform": "X", "handle": "@rotaract_3142", "url": "https://x.com/rotaract_3142" }
+  ],
+
+  "links": {
+    "pranali": "https://pranali.rotaract3142.org/",
+    "joinForm": "",
+    "councilApplications": ""
+  },
+
+  "announcement": {
+    "show": false,
+    "text": "Council applications for 2027–28 are open",
+    "linkText": "Apply now",
+    "url": "",
+    "until": ""
+  },
+
+  "anthem": {
+    "title": "Ekatra 3142",
+    "subtitle": "Official district anthem",
+    "file": "media/audio/ekatra-3142-anthem.mp3"
+  },
+
+  "seo": {
+    "defaultImage": "media/brand/og-default.jpg",
+    "twitterHandle": "@rotaract_3142",
+    "googleSiteVerification": "",
+    "keywords": ["Rotaract District 3142", "Rotaract 3142", "Ekatra 3142", "Rotaract Thane", "Rotaract Navi Mumbai", "Rotaract Kalyan", "Rotaract clubs near me", "youth volunteering Thane", "Rotary International youth"]
+  },
+
+  "analytics": {
+    "ga4MeasurementId": ""
+  },
+
+  "footer": {
+    "credit": "Designed and developed by Team IT 2026-27"
+  }
+}

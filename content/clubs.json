@@ -1,0 +1,14 @@
+{
+  "clubs": [],
+
+  "_example_club": {
+    "name": "Rotaract Club of Example",
+    "zone": 1,
+    "type": "Community",
+    "area": "Thane West",
+    "meets": "Every Saturday, 7:00 PM",
+    "instagram": "https://www.instagram.com/example/",
+    "email": "",
+    "website": ""
+  }
+}

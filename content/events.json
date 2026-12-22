@@ -1,0 +1,144 @@
+{
+  "flagships": [
+    {
+      "slug": "red",
+      "title": "R.E.D",
+      "fullForm": "Rotaract Entertainment Destination",
+      "category": "Culture",
+      "summary": "Four zones, one stage: a celebration of culture and talent.",
+      "description": [
+        "R.E.D is an electrifying cultural event built around spirited competitions between the four zones of District 3142. It celebrates diversity and creativity, and showcases the traditions and talents of each zone.",
+        "Rotaractors bring their cultural heritage and artistic expression to one stage, building unity, pride and friendship across the Rotaract community."
+      ],
+      "image": "media/events/red.webp",
+      "imageAlt": "Rotaractors performing on stage at R.E.D",
+      "albumUrl": "",
+      "facts": [],
+      "showInHero": true
+    },
+    {
+      "slug": "rise",
+      "title": "R.I.S.E",
+      "fullForm": "Rotaract Initiative for Sports Excellence",
+      "category": "Sports",
+      "summary": "The four zones compete for the coveted RISE Trophy.",
+      "description": [
+        "R.I.S.E is an exhilarating sports event where the four zones of District 3142 compete passionately for the coveted RISE Trophy.",
+        "Beyond athletic prowess, it builds camaraderie and team spirit. Rotaractors from every zone come together to celebrate sportsmanship, healthy competition and the joy of community."
+      ],
+      "image": "media/events/rise.webp",
+      "imageAlt": "Teams competing at R.I.S.E, the district sports event",
+      "albumUrl": "",
+      "facts": [],
+      "showInHero": true
+    },
+    {
+      "slug": "assembly-aara-night",
+      "title": "Assembly & AARA Night",
+      "fullForm": "",
+      "category": "District event",
+      "summary": "Honouring the year's finest clubs and Rotaractors.",
+      "description": [
+        "The district comes together to recognise its clubs and Rotaractors for the year's work."
+      ],
+      "image": "media/events/assembly.webp",
+      "imageAlt": "Rotaractors gathered at the district assembly and AARA night",
+      "albumUrl": "",
+      "facts": [],
+      "showInHero": true
+    },
+    {
+      "slug": "next",
+      "title": "NEXT: The Conclave",
+      "fullForm": "",
+      "category": "Conclave",
+      "summary": "Speakers share their journeys and ideas with the district.",
+      "description": [
+        "Speakers share their journeys and ideas with Rotaractors from across the district."
+      ],
+      "image": "media/events/next.webp",
+      "imageAlt": "A speaker addressing Rotaractors at NEXT: The Conclave",
+      "albumUrl": "",
+      "facts": [],
+      "showInHero": true
+    },
+    {
+      "slug": "daptar",
+      "title": "Daptar",
+      "fullForm": "Project Daptar",
+      "category": "Education",
+      "summary": "Teaching and mentoring children in need.",
+      "description": [
+        "Project Daptar is dedicated to educating underprivileged children and empowering them through knowledge and opportunity.",
+        "It bridges educational gaps with quality teaching and mentorship in a supportive environment, equipping children with the skills and confidence to pursue brighter futures. Daptar stands for equal access to education, so every child has the chance to learn, grow and succeed."
+      ],
+      "image": "media/events/daptar.webp",
+      "imageAlt": "Children learning with Rotaractors during Project Daptar",
+      "albumUrl": "",
+      "facts": [],
+      "showInHero": true
+    },
+    {
+      "slug": "explore-3142",
+      "title": "Explore 3142",
+      "fullForm": "",
+      "category": "Fellowship",
+      "summary": "Discovering Mumbai together during Ganesh Chaturthi.",
+      "description": [
+        "Hosted by District 3142, Explore 3142 brings Rotaractors from various clubs together to experience the vibrant city of Mumbai during Ganesh Chaturthi.",
+        "Participants immerse themselves in the festivities, explore the city's iconic landmarks, bustling markets and historic sites, and connect with the local community. It is a journey of discovery, cultural exchange and celebration that strengthens the bonds within the global Rotaract family."
+      ],
+      "image": "media/events/explore.webp",
+      "imageAlt": "Rotaractors celebrating Ganesh Chaturthi during Explore 3142",
+      "albumUrl": "",
+      "facts": [],
+      "showInHero": true
+    },
+    {
+      "slug": "drop-of-hope",
+      "title": "Drop of Hope",
+      "fullForm": "",
+      "category": "Blood donation",
+      "summary": "Blood donation drives that save lives in critical care.",
+      "description": [
+        "The Drop of Hope blood donation drive is a cornerstone of community support. It brings together people committed to making a difference: donors who give life-saving blood and stand in solidarity with their fellow community members.",
+        "Every donation is an act of generosity that leaves a lasting impact on someone in need of critical medical care."
+      ],
+      "image": "media/events/drop-of-hope.webp",
+      "imageAlt": "Donors giving blood at the Drop of Hope drive",
+      "albumUrl": "",
+      "facts": [],
+      "showInHero": true
+    },
+    {
+      "slug": "beach-please",
+      "title": "Beach Please",
+      "fullForm": "",
+      "category": "Environment",
+      "summary": "A community beach clean-up that protects our coastline.",
+      "description": [
+        "Beach Please is a community-driven beach cleanup dedicated to preserving our coastal environments. Volunteers join forces to clear litter and debris from the shoreline, promoting environmental stewardship and ocean conservation.",
+        "It raises awareness about protecting marine ecosystems and inspires people to take responsibility for their natural surroundings."
+      ],
+      "image": "",
+      "imageAlt": "",
+      "albumUrl": "",
+      "facts": [],
+      "showInHero": false
+    }
+  ],
+
+  "calendar": [],
+
+  "_example_calendar_entry": {
+    "title": "R.I.S.E 2027",
+    "date": "18/01/2027",
+    "endDate": "19/01/2027",
+    "time": "8:00 AM onwards",
+    "venue": "Venue name, City",
+    "summary": "One or two lines about this edition.",
+    "initiative": "rise",
+    "registerUrl": "https://forms.gle/...",
+    "image": ""
+  }
+}

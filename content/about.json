@@ -1,0 +1,50 @@
+{
+  "intro": "Rotaract District 3142 is a youth organization that focuses on providing a platform to help the next generation discover themselves.",
+
+  "values": [
+    "Guided by its core values and principles, Rotaract District 3142 stands for service, leadership and fellowship. Founded on the belief in making a meaningful impact, we dedicate ourselves to community service and act with integrity and respect in everything we do.",
+    "We embrace diversity and inclusion, so clubs across the district can be places where members grow personally and professionally. Through innovative projects and collaborations, we take on social challenges and nurture future leaders committed to positive change and sustainable development."
+  ],
+  "valuesImage": "media/events/explore.webp",
+  "valuesImageAlt": "Rotaractors from District 3142 together during Explore 3142",
+
+  "ekatra": {
+    "title": "Ekatra *3142*",
+    "text": "Ekatra means together. It is the name of our district anthem and the spirit we carry into every project, meeting and celebration."
+  },
+
+  "pillars": [
+    { "title": "Leadership", "icon": "flag", "text": "We empower young people to take initiative, make decisions and lead with integrity to create lasting impact." },
+    { "title": "Personality development", "icon": "sparkle", "text": "We foster self-growth, sharpen communication and build confidence through diverse opportunities." },
+    { "title": "Career development", "icon": "briefcase", "text": "Networking, mentorship and skill-building opportunities that move careers forward." },
+    { "title": "Social networking", "icon": "network", "text": "We connect members with like-minded people and help meaningful relationships grow." },
+    { "title": "International exposure", "icon": "globe", "text": "We connect members globally, broadening their perspectives and understanding of diverse cultures." },
+    { "title": "Sports development", "icon": "trophy", "text": "We encourage teamwork and active participation, building camaraderie and physical well-being." }
+  ],
+
+  "thrustAreas": [
+    { "title": "Environment", "icon": "leaf", "text": "Community initiatives and awareness campaigns that encourage sustainable practices." },
+    { "title": "Empowerment", "icon": "trending", "text": "Opportunities that help young people and communities build skills, confidence and independence." },
+    { "title": "Membership", "icon": "users", "text": "Welcoming new Rotaractors and helping clubs grow, revive and sustain themselves." },
+    { "title": "Education", "icon": "book", "text": "Projects like Daptar bring quality teaching and mentorship to underprivileged children." },
+    { "title": "Branding", "icon": "megaphone", "text": "A strong Rotaract identity that reflects service, leadership and community, through visuals and messaging that resonate with youth." },
+    { "title": "Mental health", "icon": "heart", "text": "Raising awareness, running support programmes and creating safe spaces for open conversations." }
+  ],
+
+  "avenues": [
+    { "title": "Community Service", "text": "Hands-on projects that meet real needs close to home, from blood drives and beach clean-ups to teaching children.", "icon": "heart", "image": "media/avenues/community-service.svg" },
+    { "title": "Club Service", "text": "The fellowship that holds a club together: lively meetings, a warm welcome for new members and friendships that last.", "icon": "users", "image": "media/avenues/club-service.svg" },
+    { "title": "Career Development", "text": "Workshops, mentors and industry sessions that help members sharpen their skills and grow in their careers.", "icon": "briefcase", "image": "media/avenues/career-development.svg" },
+    { "title": "Sports", "text": "Tournaments and fitness drives that build teamwork, discipline and a friendly rivalry between clubs.", "icon": "trophy", "image": "media/avenues/sports.svg" },
+    { "title": "International Service", "text": "Twin-club partnerships, exchanges and joint projects with Rotaractors in other countries.", "icon": "globe", "image": "media/avenues/international-service.svg" },
+    { "title": "Training, Revival & Sustenance", "text": "Training club officers, bringing quiet clubs back to life and helping every club stay strong year after year.", "icon": "leaf", "image": "media/avenues/training-revival-sustenance.svg" },
+    { "title": "Public Relations and Marketing", "text": "Telling the media and the public what Rotaract does, so more people know us and want to join in.", "icon": "megaphone", "image": "media/avenues/public-relations.svg" },
+    { "title": "Partners in Service and Alumni Relations", "text": "Working with Rotary clubs, Interactors and Rotaract alumni on causes we share.", "icon": "handshake", "image": "media/avenues/partners-in-service.svg" },
+    { "title": "Digital Communications", "text": "Photos, reels and design that bring the district's stories to life online and keep every club connected.", "icon": "network", "image": "media/avenues/digital-communications.svg" },
+    { "title": "Editorial", "text": "Bulletins, newsletters and articles that capture each year in words and keep a record for the teams that follow.", "icon": "quote", "image": "media/avenues/editorial.svg" }
+  ],
+
+  "yearThemes": [
+    { "year": "2026-27", "title": "Magical Vibes", "image": "media/brand/fly-high.webp", "text": "" }
+  ]
+}

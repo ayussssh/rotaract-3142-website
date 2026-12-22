@@ -1,0 +1,48 @@
+{
+  "groups": ["Leadership", "Avenues", "Communications", "Operations"],
+
+  "intro": {
+    "title": "Led by Rotaractors, *for* Rotaractors",
+    "text": "Every Rotary year, a new council steps up to run the district. The {count} Rotaractors of the {year} core team plan the flagship events, support clubs across the district and keep Ekatra 3142 connected."
+  },
+
+  "councils": [
+    {
+      "year": "2026-27",
+      "name": "Council 59",
+      "members": [
+        { "name": "Himanshu Dapurkar", "prefix": "PHF Rtr. Rtn.", "role": "District Rotaract Representative", "group": "Leadership", "photo": "media/team/himanshu-dapurkar.webp", "linkedin": "", "instagram": "" },
+        { "name": "Jitesh Bhatia", "prefix": "Rtr.", "role": "Immediate Past District Rotaract Representative", "group": "Leadership", "photo": "media/team/jitesh-bhatia.webp", "linkedin": "", "instagram": "" },
+        { "name": "Ramiya Pillai", "prefix": "Rtr.", "role": "Deputy DRR & Zonal Chair", "group": "Leadership", "photo": "media/team/ramiya-pillai.webp", "linkedin": "", "instagram": "" },
+        { "name": "Shraddha Purohit", "prefix": "Rtr.", "role": "District Secretary", "group": "Leadership", "photo": "", "linkedin": "", "instagram": "" },
+        { "name": "Rohan Solanki", "prefix": "Rtr.", "role": "District Finance Chair", "group": "Leadership", "photo": "media/team/rohan-solanki.webp", "linkedin": "", "instagram": "" },
+        { "name": "Abhishek Pandey", "prefix": "Rtr.", "role": "District Sergeant-at-Arms", "group": "Operations", "photo": "", "linkedin": "", "instagram": "" },
+        { "name": "Kingshuk Mazumder", "prefix": "Rtr.", "role": "District Training, Revival & Sustenance Chair", "group": "Operations", "photo": "", "linkedin": "", "instagram": "" },
+        { "name": "Aakash Vichare", "prefix": "Rtr.", "role": "District Avenues 1 Chair", "group": "Avenues", "photo": "", "linkedin": "", "instagram": "" },
+        { "name": "Omkar Kadam", "prefix": "Rtr.", "role": "District Avenues 2 Chair", "group": "Avenues", "photo": "", "linkedin": "", "instagram": "" },
+        { "name": "Hrishikesh Bhagwat", "prefix": "Rtr.", "role": "District Avenues 3 Chair", "group": "Avenues", "photo": "", "linkedin": "", "instagram": "" },
+        { "name": "Sagar Mulchandani", "prefix": "Rtr.", "role": "District Corporate Communications Chair", "group": "Communications", "photo": "", "linkedin": "", "instagram": "" },
+        { "name": "Pratik Vidwans", "prefix": "PHF Rtr. Rtn.", "role": "District PIS & Alumni Relations Chair", "group": "Communications", "photo": "", "linkedin": "", "instagram": "" },
+        { "name": "Trushank Pilankar", "prefix": "Rtr.", "role": "District Digital Communications Chair", "group": "Communications", "photo": "", "linkedin": "", "instagram": "" },
+        { "name": "Akshata Singh", "prefix": "Rtr.", "role": "District Social Media and Content Chair", "group": "Communications", "photo": "", "linkedin": "", "instagram": "" },
+        { "name": "Sayuj Raju", "prefix": "Rtr.", "role": "District Administration Chair", "group": "Operations", "photo": "", "linkedin": "", "instagram": "" },
+        { "name": "Siddhesh Naik", "prefix": "Rtr.", "role": "District Information Technology Chair", "group": "Operations", "photo": "", "linkedin": "", "instagram": "" }
+      ]
+    }
+  ],
+
+  "drrs": [
+    { "year": "2027-28", "name": "Akshata Singh", "prefix": "Rtr." },
+    { "year": "2026-27", "name": "Himanshu Dapurkar", "prefix": "PHF Rtr. Rtn." },
+    { "year": "2025-26", "name": "Jitesh Bhatia", "prefix": "Rtr." },
+    { "year": "2024-25", "name": "Nisha Raju", "prefix": "PHF Rtr. Rtn." },
+    { "year": "2023-24", "name": "Sushmita Valecha", "prefix": "Rtr. Rtn." },
+    { "year": "2022-23", "name": "Adil Khan", "prefix": "Rtr." },
+    { "year": "2021-22", "name": "Rahesh Donny", "prefix": "Rtr. Rtn." },
+    { "year": "2020-21", "name": "Amit Lad", "prefix": "PDRR" },
+    { "year": "2019-20", "name": "Nikita Ghamande Mhatre", "prefix": "PDRR" },
+    { "year": "2018-19", "name": "Shardul Gavaskar", "prefix": "PDRR" },
+    { "year": "2017-18", "name": "Nikhil Lokhande", "prefix": "PDRR" },
+    { "year": "2016-17", "name": "Kaustav Ghosh", "prefix": "PDRR" }
+  ]
+}

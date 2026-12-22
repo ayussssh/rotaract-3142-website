@@ -1,0 +1,10 @@
+{
+  "partners": [],
+
+  "_example_partner": {
+    "name": "Partner name",
+    "logo": "media/partners/partner-name.webp",
+    "url": "https://partner-website.com",
+    "kind": "Sponsor"
+  }
+}

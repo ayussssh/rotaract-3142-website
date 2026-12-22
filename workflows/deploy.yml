@@ -1,0 +1,47 @@
+# Checks the content on every pull request and publishes the site when main changes.
+# One-time setup (repository Settings → Secrets and variables → Actions):
+#   secret   FIREBASE_SERVICE_ACCOUNT  the JSON key of a Firebase service account (firebase init hosting:github creates it)
+#   variable FIREBASE_PROJECT_ID       the Firebase project id that serves rotaract3142.org
+name: Build and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  # Nightly rebuild at 01:00 IST so past dates and expired announcements also leave the sitemap and search data
+  schedule:
+    - cron: "30 19 * * *"
+
+permissions:
+  contents: read
+  checks: write
+  pull-requests: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Fails with a readable message if a JSON file is broken, a photo is missing or a Drive photo is not shared.
+      # Photos linked from Google Drive are downloaded fresh on every run (so the nightly build picks up changed photos).
+      - run: node build.mjs
+      - name: Preview channel for pull requests
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: ${{ vars.FIREBASE_PROJECT_ID }}
+          expires: 7d
+      - name: Deploy to the live site
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: ${{ vars.FIREBASE_PROJECT_ID }}
+          channelId: live

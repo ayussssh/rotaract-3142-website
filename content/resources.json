@@ -1,0 +1,35 @@
+{
+  "groups": [
+    {
+      "title": "Pranali",
+      "description": "The district's reporting portal for clubs.",
+      "items": [
+        { "title": "Log in to Pranali", "text": "Members, projects, meetings, finances and AARA nominations, all in one place.", "url": "https://pranali.rotaract3142.org/", "icon": "login", "featured": true },
+        { "title": "Pranali help desk", "text": "Stuck on something or found a bug? Raise a query with the IT team.", "url": "https://forms.gle/T4GodbQRbdi1ZjX86", "icon": "help", "featured": true }
+      ]
+    },
+    {
+      "title": "For clubs",
+      "description": "Everything your board needs for the year.",
+      "items": [
+        { "title": "Toolkit 2026–27", "text": "Unpack the templates, annexures and citation criteria for your year.", "url": "https://drive.google.com/drive/folders/1fWHl_ISXChAF1mlsbfHsjF7eOCtNxSkr", "icon": "box", "featured": true },
+        { "title": "Connect 3142", "text": "Discover and support Rotaractor-run businesses and grow your network.", "url": "https://drive.google.com/file/d/1qkFF1ihwCut7C9nke8f4aKpI2M_O_YVt/view", "icon": "idcard", "featured": true }
+      ]
+    },
+    {
+      "title": "Learn",
+      "description": "Grow what you know about Rotaract.",
+      "items": [
+        { "title": "Rotaract quiz", "text": "How well do you know Rotaract, Rotary and our district? Think of your answer, then reveal it.", "url": "/quiz", "icon": "bulb" }
+      ]
+    },
+    {
+      "title": "Brand & media",
+      "description": "Assets for posts, posters and presentations.",
+      "items": [
+        { "title": "District logo", "text": "Rotaract District 3142 logo in SVG.", "url": "media/brand/rotaract-3142-logo.svg", "icon": "download", "download": true },
+        { "title": "Ekatra 3142 anthem", "text": "The official district anthem as an MP3.", "url": "media/audio/ekatra-3142-anthem.mp3", "icon": "music", "download": true }
+      ]
+    }
+  ]
+}

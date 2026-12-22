@@ -1,0 +1,121 @@
+{
+  "items": [
+    {
+      "q": "Who is the founder of Rotary?",
+      "a": "Paul Harris",
+      "fact": "A Chicago lawyer, he founded Rotary on 23rd February 1905 with three friends."
+    },
+    {
+      "q": "Who is the founder of Rotaract?",
+      "a": "Luther H. Hodges",
+      "fact": "He was President of Rotary International when the Rotaract program began, and had earlier been Governor of North Carolina."
+    },
+    {
+      "q": "Who was the President of Rotary International for 2025-26?",
+      "a": "Rtn. Francesco Arezzo",
+      "fact": "From Italy, he served from 1st July 2025 to 30th June 2026."
+    },
+    {
+      "q": "Who is the President of Rotary International for 2026-27?",
+      "a": "Rtn. Olayinka Hakeem Babalola",
+      "fact": "From Nigeria, he took office on 1st July 2026."
+    },
+    {
+      "q": "What is the full form of Rotaract?",
+      "a": "Rotary in Action",
+      "fact": "The name joins ROTary and ACTion."
+    },
+    {
+      "q": "What is the motto of Rotaract?",
+      "a": "Fellowship through Service",
+      "fact": "Rotary's own motto is Service Above Self."
+    },
+    {
+      "q": "Which was the first Rotaract club chartered in the world?",
+      "a": "Rotaract Club of the University of North Carolina at Charlotte, USA",
+      "fact": "It was sponsored by the Rotary Club of North Charlotte."
+    },
+    {
+      "q": "Which was the first Rotaract club chartered in India?",
+      "a": "Rotaract Club of Secunderabad"
+    },
+    {
+      "q": "Which was the first Rotaract club chartered in District 3142?",
+      "a": "Rotaract Club of Ambarnath"
+    },
+    {
+      "q": "What are the two types of Rotaract clubs?",
+      "a": "Institution-based and community-based",
+      "fact": "Institution-based clubs are run at a college or university. Community-based clubs are open to anyone in the area."
+    },
+    {
+      "q": "What is the full form of DG?",
+      "a": "District Governor",
+      "fact": "The Rotarian who leads the district's Rotary clubs for one Rotary year."
+    },
+    {
+      "q": "What is the full form of DRR?",
+      "a": "District Rotaract Representative",
+      "fact": "The Rotaractor who leads the district's Rotaract clubs for one Rotary year."
+    },
+    {
+      "q": "What is the full form of DRCC?",
+      "a": "District Rotaract Committee Chair",
+      "fact": "A Rotarian, not a Rotaractor, who links the district's Rotaract clubs with Rotary."
+    },
+    {
+      "q": "When is World Rotaract Day celebrated?",
+      "a": "13th March",
+      "fact": "It marks the day the first Rotaract club was chartered."
+    },
+    {
+      "q": "In which year was the Rotaract movement founded?",
+      "a": "1968",
+      "fact": "By then, Rotary was already 63 years old."
+    },
+    {
+      "q": "Rotaract District 3142 is part of which MDIOs?",
+      "a": "RSA MDIO, SEARIC MDIO and Rotaract India MDIO",
+      "fact": "RSA is Rotaract South Asia, SEARIC is the South East Asian Rotaract Information Center, and MDIO stands for Multi District Information Organisation."
+    },
+    {
+      "q": "What is the difference between an IDYE and an ICYE?",
+      "a": "An IDYE is district to district; an ICYE is club to club.",
+      "fact": "**IDYE** (Inter-District Youth Exchange): organised between two or more districts, bringing Rotaractors together for fellowship, cultural exchange and networking.\n**ICYE** (Inter-Club Youth Exchange): organised by one Rotaract club with a club from a different district."
+    },
+    {
+      "q": "About how many Rotaract clubs are there in India?",
+      "a": "More than 2,200"
+    },
+    {
+      "q": "About how many Rotaractors are there worldwide?",
+      "a": "More than 145,000",
+      "fact": "At the last count: 145,698."
+    },
+    {
+      "q": "About how many Rotaract clubs are there worldwide?",
+      "a": "More than 9,300",
+      "fact": "At the last count: 9,353."
+    },
+    {
+      "q": "What are the four zones of District 3142?",
+      "a": "Zone 1: Navi Mumbai\nZone 2: Thane\nZone 3: Kalyan and Dombivli\nZone 4: Ulhasnagar, Ambernath and Badlapur"
+    },
+    {
+      "q": "What are the five main avenues of service in District 3142?",
+      "a": "Community Service\nClub Service\nCareer Development\nInternational Service\nSports",
+      "fact": "In every club, each avenue is led by a director on the club's board."
+    },
+    {
+      "q": "What are the five supporting avenues in District 3142?",
+      "a": "Training, Revival and Sustenance\nPublic Relations and Marketing\nPartners in Service and Alumni Relations\nDigital Communications\nEditorial",
+      "fact": "Together with the five main avenues, they make up the ten avenues every club works across."
+    }
+  ],
+  "_example_question": {
+    "q": "The question, ending with a question mark?",
+    "a": "The short answer",
+    "fact": "Optional: one sentence that teaches something more. Do not give away the answer to another question.",
+    "topic": "Optional. Questions with the same topic get a filter button on the quiz page."
+  }
+}
