@@ -281,6 +281,8 @@ export function loadContent(contentDir, {drive = null} = {}) {
         name: requireText(club, "name", `content/clubs.json: clubs[${i}]`, report),
         zone: club.zone == null ? "" : String(club.zone),
     })).sort((a, b) => a.name.localeCompare(b.name));
+    const clubZones = Object.fromEntries(Object.entries(clubsFile.zones && typeof clubsFile.zones === "object" ? clubsFile.zones : {})
+        .map(([zone, value]) => [String(zone), typeof value === "string" ? {name: value, places: []} : {name: text(value?.name), places: asList(value?.places).map(text).filter(Boolean)}]));
     const partners = asList(partnersFile.partners).map((partner, i) => ({
         ...partner,
         name: requireText(partner, "name", `content/partners.json: partners[${i}]`, report),
@@ -290,7 +292,7 @@ export function loadContent(contentDir, {drive = null} = {}) {
     return {
         report,
         data: {
-            site, stats, about, resources, faqs, quiz, clubs, partners, posts,
+            site, stats, about, resources, faqs, quiz, clubs, clubZones, partners, posts,
             events: {flagships, calendar},
             team: {groups, intro, councils, drrs, current: councils[0] ?? null},
             currentYear,

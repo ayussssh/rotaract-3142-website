@@ -679,42 +679,66 @@ ${faqs.length ? html`<section class="section section--paper" id="faq">
 
 // ---------------------------------------------------------------- Clubs (only built when content/clubs.json has clubs)
 export function clubsPage(ctx) {
-    const {clubs, site} = ctx.data;
+    const {clubs, clubZones = {}, site} = ctx.data;
     const zones = [...new Set(clubs.map(c => c.zone).filter(Boolean))].sort((a, b) => a.localeCompare(b, undefined, {numeric: true}));
+    const groups = [...zones.map(z => ({zone: z, area: clubZones[z]?.name ?? "", places: clubZones[z]?.places ?? [], clubs: clubs.filter(c => c.zone === z)})),
+        ...(clubs.some(c => !c.zone) ? [{zone: "", area: "Other clubs", places: [], clubs: clubs.filter(c => !c.zone)}] : [])];
+    const areas = zones.map(z => clubZones[z]?.name).filter(Boolean);
+    const about = n => n >= 20 ? `${Math.floor(n / 10) * 10}+` : String(n);   // "50+ clubs": the exact number changes every year
+    const short = name => name.replace(/^Rotaract Club of\s+/i, "");
+    const joinMail = c => `mailto:${site.contact?.email ?? ""}?subject=${encodeURIComponent(`I'd like to join the ${c.name}`)}`;
     const body = html`
 ${pageHero(ctx, {
         crumbs: [{name: "Clubs", url: "/clubs"}], eyebrow: "Club directory",
         title: "Find a *club*",
-        lead: `${clubs.length} Rotaract clubs across ${site.region.join(", ") || "the district"}. Search by name or area or filter by zone.`,
+        lead: areas.length
+            ? `${about(clubs.length)} Rotaract clubs in ${zones.length} zones, from ${areas.join(" to ").replace(/ to (?=[^]*? to )/g, ", ")}. Pick a zone to see the clubs near you.`
+            : `${about(clubs.length)} Rotaract clubs across ${site.region.join(", ") || "the district"}.`,
     })}
 <section class="section section--paper">
   <div class="container">
     <div class="finder">
-      <label class="finder__search">${icon("search", {size: 18})}<span class="sr-only">Search clubs</span><input type="search" placeholder="Search by club or area" data-club-search autocomplete="off"></label>
-      ${zones.length > 1 ? filterChips("zone", zones.map(z => `Zone ${z}`), "Filter clubs by zone") : ""}
+      ${zones.length > 1 ? html`<div class="chips" role="toolbar" aria-label="Filter clubs by zone" data-club-zones>
+        <button type="button" class="chipbtn" aria-pressed="true" data-value="">All zones</button>
+        ${zones.map(z => html`<button type="button" class="chipbtn" aria-pressed="false" data-value="${z}"><span class="chipbtn__num">${z}</span>${clubZones[z]?.name || `Zone ${z}`}</button>`)}
+      </div>` : ""}
     </div>
-    <p class="finder__count" aria-live="polite" data-club-count>${clubs.length} clubs</p>
-    <div class="grid grid--3" data-filter-list="zone">
-      ${clubs.map((c, i) => html`<article class="club" data-zone="${c.zone ? `Zone ${c.zone}` : ""}" data-search="${[c.name, c.area, c.type].join(" ").toLowerCase()}" data-reveal style="--i:${i % 4}">
-        <div class="club__top">${c.zone ? html`<span class="chip">Zone ${c.zone}</span>` : ""}${c.type ? html`<span class="chip chip--soft">${c.type}</span>` : ""}</div>
-        <h3 class="club__name">${c.name}</h3>
-        ${c.area ? html`<p class="club__meta">${icon("pin", {size: 15})}${c.area}</p>` : ""}
-        ${c.meets ? html`<p class="club__meta">${icon("clock", {size: 15})}${c.meets}</p>` : ""}
-        <div class="club__links">
-          ${c.instagram ? html`<a href="${safeUrl(c.instagram)}" target="_blank" rel="noopener" aria-label="${c.name} on Instagram">${icon("instagram", {size: 18})}</a>` : ""}
-          ${c.email ? html`<a href="mailto:${c.email}" aria-label="Email ${c.name}">${icon("mail", {size: 18})}</a>` : ""}
-          ${c.website ? html`<a href="${safeUrl(c.website)}" target="_blank" rel="noopener" aria-label="${c.name} website">${icon("link", {size: 18})}</a>` : ""}
+    <p class="finder__count" aria-live="polite" data-club-count data-all="${about(clubs.length)} clubs">${about(clubs.length)} clubs</p>
+    <div class="czones" data-clubs>
+      ${groups.map(g => html`<section class="czone" data-zone="${g.zone}" data-area="${g.area}" data-places="${g.places.join(" ").toLowerCase()}" aria-labelledby="zone-${g.zone || "other"}">
+        <header class="czone__head">
+          ${g.zone ? html`<span class="czone__num">Zone ${g.zone}</span>` : ""}
+          <h2 class="czone__title" id="zone-${g.zone || "other"}">${g.area || `Zone ${g.zone}`}</h2>
+          <span class="czone__count" data-zone-count>${g.clubs.length} ${g.clubs.length === 1 ? "club" : "clubs"}</span>
+        </header>
+        <div class="grid grid--3 czone__grid">
+          ${g.clubs.map(c => html`<article class="club" data-search="${[c.name, c.area, c.type, c.type === "Institution" ? "college institution-based" : "community-based", g.area].join(" ").toLowerCase()}">
+            <p class="club__pre">Rotaract Club of</p>
+            <h3 class="club__name">${short(c.name)}</h3>
+            <div class="club__top">
+              ${c.area ? html`<span class="club__meta">${icon("pin", {size: 15})}${c.area}</span>` : ""}
+              ${c.type ? html`<span class="chip chip--soft">${c.type === "Institution" ? "Institution-based" : c.type === "Community" ? "Community-based" : c.type}</span>` : ""}
+            </div>
+            ${c.meets ? html`<p class="club__meta">${icon("clock", {size: 15})}${c.meets}</p>` : ""}
+            <div class="club__foot">
+              ${site.contact?.email ? html`<a class="alink club__join" href="${joinMail(c)}" aria-label="Join the ${c.name}">Join ${icon("arrow", {size: 15})}</a>` : ""}
+              <span class="club__links">
+                ${c.instagram ? html`<a href="${safeUrl(c.instagram)}" target="_blank" rel="noopener" aria-label="${c.name} on Instagram">${icon("instagram", {size: 18})}</a>` : ""}
+                ${c.website ? html`<a href="${safeUrl(c.website)}" target="_blank" rel="noopener" aria-label="${c.name} website">${icon("link", {size: 18})}</a>` : ""}
+              </span>
+            </div>
+          </article>`)}
         </div>
-      </article>`)}
+      </section>`)}
     </div>
-    <p class="finder__empty" data-club-empty hidden>No clubs match that search.</p>
+    <p class="finder__empty" data-club-empty hidden>No clubs match that search. Try an area, such as Vashi or Dombivli, or <a class="alink" href="${`mailto:${site.contact?.email ?? ""}`}">ask the district</a>.</p>
   </div>
 </section>
 ${ctaPanel(ctx)}
 `;
     return documentShell(ctx, {
         path: "/clubs", title: "Find a Rotaract club",
-        description: truncate(`Directory of ${clubs.length} Rotaract clubs in ${site.name} across ${site.region.join(", ")}.`),
+        description: truncate(`Directory of ${about(clubs.length)} Rotaract clubs in ${site.name}${areas.length ? `, across ${areas.join(", ")}` : ""}.`),
         jsonld: [seo.breadcrumbs(ctx.data, [{name: "Clubs", url: "/clubs"}])],
         body,
     });

@@ -53,7 +53,7 @@ function searchIndex(data) {
         posts.length ? {t: "Stories", s: "Blogs by our Rotaractors", u: "/blogs", y: "Page", g: "Pages", k: "blogs articles"} : null,
         {t: "Contact", s: site.contact.email, u: "/contact", y: "Page", g: "Pages", q: true, k: "email instagram linkedin reach"},
         {t: "Join Rotaract", s: "Who can join and how", u: "/join", y: "Page", g: "Pages", q: true, k: "membership become member age eligibility faq"},
-        clubs.length ? {t: "Find a club", s: `${clubs.length} clubs`, u: "/clubs", y: "Page", g: "Pages", q: true, k: "club directory near me zone"} : null,
+        clubs.length ? {t: "Find a club", s: `${clubs.length >= 20 ? `${Math.floor(clubs.length / 10) * 10}+` : clubs.length} clubs`, u: "/clubs", y: "Page", g: "Pages", q: true, k: "club directory near me zone"} : null,
         site.links.pranali ? {t: "Log in to Pranali", s: "District reporting portal", u: site.links.pranali, x: true, y: "Resource", g: "Resources", q: true, k: "login report portal", w: 2} : null,
         ...events.flagships.map(e => ({t: e.title, s: [e.fullForm, e.category].filter(Boolean).join(" · "), u: e.url, y: "Initiative", g: "Initiatives", k: `${e.summary} ${mdText(e.description)}`, w: 2})),
         ...upcoming.map(e => ({t: e.title, s: `${dmy(e.start)}${e.venue ? ` · ${e.venue}` : ""}`, u: e.initiative ? e.initiative.url : "/events#calendar", y: "Event", g: "Upcoming", k: e.summary, w: 3})),
@@ -67,7 +67,7 @@ function searchIndex(data) {
         ...faqs.map(f => ({t: f.q, s: mdText(f.a).slice(0, 90), u: "/join#faq", y: "Question", g: "Questions", k: mdText(f.a)})),
         ...about.thrustAreas.map(t => ({t: t.title, s: "Thrust area", u: "/about", y: "Topic", g: "Topics", k: t.text})),
         ...about.avenues.map(a => ({t: a.title, s: "Avenue of service", u: "/about", y: "Topic", g: "Topics", k: a.text})),
-        ...clubs.map(c => ({t: c.name, s: [c.zone && `Zone ${c.zone}`, c.area].filter(Boolean).join(" · "), u: "/clubs", y: "Club", g: "Clubs", k: `${c.area ?? ""} ${c.type ?? ""}`})),
+        ...clubs.map(c => ({t: c.name, s: [c.zone && `Zone ${c.zone}`, c.area].filter(Boolean).join(" · "), u: "/clubs", y: "Club", g: "Clubs", k: `${c.area ?? ""} ${c.type ?? ""} ${(data.clubZones?.[c.zone]?.places ?? []).join(" ")}`})),
     ];
     return entries.filter(Boolean).map(e => Object.fromEntries(Object.entries(e).filter(([, v]) => v !== undefined && v !== "" && v !== false)));
 }

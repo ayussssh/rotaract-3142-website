@@ -610,16 +610,51 @@ for (const toolbar of $$("[data-filter]")) {
     });
     if (clubSearch && name === "zone") clubSearch.addEventListener("input", apply);
 }
-// Club search on a page with a single zone (no zone chips)
-if (clubSearch && !$("[data-filter='zone']")) {
-    const items = [...($("[data-filter-list='zone']")?.children ?? [])];
-    clubSearch.addEventListener("input", () => {
-        const query = clubSearch.value.trim().toLowerCase();
-        let shown = 0;
-        items.forEach(item => { item.hidden = !!query && !(item.dataset.search ?? "").includes(query); if (!item.hidden) shown++; });
-        $("[data-club-count]").textContent = `${shown} ${shown === 1 ? "club" : "clubs"}`;
-        $("[data-club-empty]").hidden = shown > 0;
+// Club directory: clubs grouped by zone; the zone chips and the search box work together
+const clubList = $("[data-clubs]");
+if (clubList) {
+    const toolbar = $("[data-club-zones]");
+    const groups = $$(".czone", clubList).map(group => ({group, cards: $$(".club", group), count: $("[data-zone-count]", group), places: group.dataset.places ?? ""}));
+    const hint = $("[data-club-hint]");
+    const countEl = $("[data-club-count]");
+    const apply = () => {
+        const zone = toolbar ? ($("[aria-pressed='true']", toolbar)?.dataset.value ?? "") : "";
+        const words = (clubSearch?.value ?? "").trim().toLowerCase().split(/\s+/).filter(Boolean);
+        // A word no club mentions, but a zone covers (e.g. "vashi"), shows that zone's clubs
+        const placeWords = words.filter(w => !groups.some(g => g.cards.some(c => (c.dataset.search ?? "").includes(w))) && groups.some(g => g.places.includes(w)));
+        const placeZones = groups.filter(g => placeWords.length && placeWords.every(w => g.places.includes(w)));
+        let total = 0;
+        for (const {group, cards, count, places} of groups) {
+            let shown = 0;
+            const zoneOk = !zone || group.dataset.zone === zone;
+            for (const card of cards) {
+                const match = zoneOk && words.every(w => (card.dataset.search ?? "").includes(w) || (placeWords.includes(w) && places.includes(w)));
+                card.hidden = !match;
+                if (match) shown++;
+            }
+            group.hidden = shown === 0;
+            if (count) count.textContent = `${shown} ${shown === 1 ? "club" : "clubs"}`;
+            total += shown;
+        }
+        countEl.textContent = !zone && !words.length ? countEl.dataset.all : `${total} ${total === 1 ? "club" : "clubs"}`;
+        $("[data-club-empty]").hidden = total > 0;
+        if (hint) {
+            const shownZones = placeZones.filter(g => !g.group.hidden);
+            hint.hidden = !shownZones.length;
+            if (shownZones.length) {
+                const full = words.join(" ");
+                const place = (groups.some(g => g.places.includes(full)) ? words : placeWords).map(w => w.replace(/^./, ch => ch.toUpperCase())).join(" ");
+                hint.textContent = `No club is named after "${place}", so here are the clubs that cover it: ${shownZones.map(g => `${g.group.dataset.area} (Zone ${g.group.dataset.zone})`).join(" and ")}.`;
+            }
+        }
+    };
+    toolbar?.addEventListener("click", event => {
+        const button = event.target.closest("button[data-value]");
+        if (!button || button.getAttribute("aria-pressed") === "true") return;
+        $$("button", toolbar).forEach(b => b.setAttribute("aria-pressed", String(b === button)));
+        withTransition(groups.map(g => g.group), apply);
     });
+    clubSearch?.addEventListener("input", apply);
 }
 
 /* ---------------------------------------------------------------- dates: past events and expired notices disappear on their own */

@@ -1,14 +1,432 @@
 {
-  "clubs": [],
-
+  "_note": "Only public details go here: name, zone, area, type and optional instagram/website. Never add officers' phone numbers, emails or birthdays.",
+  "_zones_note": "Each zone lists the places it covers, so a search for a neighbourhood (e.g. Vashi) shows that zone's clubs. Add places as needed.",
+  "zones": {
+    "1": {
+      "name": "Navi Mumbai",
+      "places": [
+        "Vashi",
+        "Sanpada",
+        "Juinagar",
+        "Nerul",
+        "Seawoods",
+        "Darave",
+        "CBD Belapur",
+        "Belapur",
+        "Kharghar",
+        "Kopar Khairane",
+        "Ghansoli",
+        "Airoli",
+        "Rabale",
+        "Turbhe",
+        "Mahape",
+        "Sector 17"
+      ]
+    },
+    "2": {
+      "name": "Thane",
+      "places": [
+        "Thane West",
+        "Thane East",
+        "Kopri",
+        "Naupada",
+        "Ghodbunder Road",
+        "Majiwada",
+        "Manpada",
+        "Kasarvadavali",
+        "Hiranandani Estate",
+        "Vartak Nagar",
+        "Wagle Estate",
+        "Lokmanya Nagar",
+        "Pokhran Road",
+        "Kalwa",
+        "Mumbra",
+        "Kolshet",
+        "Balkum",
+        "Teen Hath Naka"
+      ]
+    },
+    "3": {
+      "name": "Kalyan & Dombivli",
+      "places": [
+        "Kalyan West",
+        "Kalyan East",
+        "Dombivli East",
+        "Dombivli West",
+        "Thakurli",
+        "Shahad",
+        "Titwala",
+        "Palava",
+        "Khadakpada",
+        "Kolsewadi"
+      ]
+    },
+    "4": {
+      "name": "Ulhasnagar, Ambernath & Badlapur",
+      "places": [
+        "Ulhasnagar",
+        "Vithalwadi",
+        "Ambernath East",
+        "Ambernath West",
+        "Badlapur East",
+        "Badlapur West"
+      ]
+    }
+  },
+  "clubs": [
+    {
+      "name": "Rotaract Club of BVP Sunrise",
+      "zone": 1,
+      "area": "Navi Mumbai",
+      "type": "Institution",
+      "instagram": "https://www.instagram.com/rcbvpsunrise/"
+    },
+    {
+      "name": "Rotaract Club of DYPSBB Satellite City",
+      "zone": 1,
+      "area": "Navi Mumbai",
+      "type": "Institution"
+    },
+    {
+      "name": "Rotaract Club of NMIMS Sunrise",
+      "zone": 1,
+      "area": "Navi Mumbai",
+      "type": "Institution"
+    },
+    {
+      "name": "Rotaract Club of Navi Mumbai Hillside",
+      "zone": 1,
+      "area": "Navi Mumbai",
+      "type": "Community"
+    },
+    {
+      "name": "Rotaract Club of Navi Mumbai Industrial Area",
+      "zone": 1,
+      "area": "Navi Mumbai",
+      "type": "Community"
+    },
+    {
+      "name": "Rotaract Club of Navi Mumbai Sunrise",
+      "zone": 1,
+      "area": "Navi Mumbai",
+      "type": "Community"
+    },
+    {
+      "name": "Rotaract Club of Navi Mumbai",
+      "zone": 1,
+      "area": "Navi Mumbai",
+      "type": "Community",
+      "instagram": "https://www.instagram.com/racnavimumbai/"
+    },
+    {
+      "name": "Rotaract Club of New Bombay Seaside",
+      "zone": 1,
+      "area": "Navi Mumbai",
+      "type": "Community"
+    },
+    {
+      "name": "Rotaract Club of Saraswati College",
+      "zone": 1,
+      "area": "Navi Mumbai",
+      "type": "Institution",
+      "instagram": "https://www.instagram.com/rcsaraswati/"
+    },
+    {
+      "name": "Rotaract Club of SIES Nerul College",
+      "zone": 1,
+      "area": "Nerul",
+      "type": "Institution"
+    },
+    {
+      "name": "Rotaract Club of Smart City Navi Mumbai",
+      "zone": 1,
+      "area": "Navi Mumbai",
+      "type": "Community",
+      "instagram": "https://www.instagram.com/rcsmartcity/"
+    },
+    {
+      "name": "Rotaract Club of S.K. College Millennium City",
+      "zone": 1,
+      "area": "Navi Mumbai",
+      "type": "Institution"
+    },
+    {
+      "name": "Rotaract Club of Navi Mumbai Samaritans",
+      "zone": 1,
+      "area": "Navi Mumbai",
+      "type": "Community"
+    },
+    {
+      "name": "Rotaract Club of New Bombees",
+      "zone": 1,
+      "area": "Navi Mumbai",
+      "type": "Community"
+    },
+    {
+      "name": "Rotaract Club of Lekarz",
+      "zone": 1,
+      "area": "Navi Mumbai",
+      "type": "Institution",
+      "instagram": "https://www.instagram.com/rclekarz/"
+    },
+    {
+      "name": "Rotaract Club of Bharati Vidyapeeth Belapur",
+      "zone": 1,
+      "area": "CBD Belapur",
+      "type": "Institution",
+      "instagram": "https://www.instagram.com/racbvb/"
+    },
+    {
+      "name": "Rotaract Club of Tilak College of Science and Commerce Navi Mumbai",
+      "zone": 1,
+      "area": "Navi Mumbai",
+      "type": "Institution"
+    },
+    {
+      "name": "Rotaract Club of DY Patil University School Of Pharmacy",
+      "zone": 1,
+      "area": "Navi Mumbai",
+      "type": "Institution"
+    },
+    {
+      "name": "Rotaract Club of ITM Satellite City",
+      "zone": 1,
+      "area": "Navi Mumbai",
+      "type": "Institution"
+    },
+    {
+      "name": "Rotaract Club of Navi Mumbai Ikigai Hillside",
+      "zone": 1,
+      "area": "Navi Mumbai",
+      "type": "Community"
+    },
+    {
+      "name": "Rotaract Club of Thane Suburban",
+      "zone": 2,
+      "area": "Thane",
+      "type": "Community",
+      "instagram": "https://www.instagram.com/rcthanesuburban/"
+    },
+    {
+      "name": "Rotaract Club of Thane Titans",
+      "zone": 2,
+      "area": "Thane",
+      "type": "Community",
+      "instagram": "https://www.instagram.com/rcthanetitans/"
+    },
+    {
+      "name": "Rotaract Club of Thane North",
+      "zone": 2,
+      "area": "Thane",
+      "type": "Community",
+      "instagram": "https://www.instagram.com/rcthanenorth/"
+    },
+    {
+      "name": "Rotaract Club of Thane East",
+      "zone": 2,
+      "area": "Thane",
+      "type": "Community",
+      "instagram": "https://www.instagram.com/rcthaneeast/"
+    },
+    {
+      "name": "Rotaract Club of Hiranandani Legends",
+      "zone": 2,
+      "area": "Thane",
+      "type": "Community",
+      "instagram": "https://www.instagram.com/rotaract_hiranandanilegends/"
+    },
+    {
+      "name": "Rotaract Club of Thane",
+      "zone": 2,
+      "area": "Thane",
+      "type": "Community"
+    },
+    {
+      "name": "Rotaract Club of Thane Downtown",
+      "zone": 2,
+      "area": "Thane",
+      "type": "Community",
+      "instagram": "https://www.instagram.com/rcthanedowntown/"
+    },
+    {
+      "name": "Rotaract Club of Thane North End",
+      "zone": 2,
+      "area": "Thane",
+      "type": "Community",
+      "instagram": "https://www.instagram.com/rc_thanenorthend/"
+    },
+    {
+      "name": "Rotaract Club of Thane Hills",
+      "zone": 2,
+      "area": "Thane",
+      "type": "Community",
+      "instagram": "https://www.instagram.com/racthanehills/"
+    },
+    {
+      "name": "Rotaract Club of Thane Creekside",
+      "zone": 2,
+      "area": "Thane",
+      "type": "Community",
+      "instagram": "https://www.instagram.com/rcthanecreekside/"
+    },
+    {
+      "name": "Rotaract Club of Hiranandani Estate",
+      "zone": 2,
+      "area": "Thane",
+      "type": "Community"
+    },
+    {
+      "name": "Rotaract Club of Dnyan Ganga College of Pharmacy",
+      "zone": 2,
+      "area": "Thane",
+      "type": "Institution"
+    },
+    {
+      "name": "Rotaract Club of Thane Greenspans",
+      "zone": 2,
+      "area": "Thane",
+      "type": "Community",
+      "instagram": "https://www.instagram.com/rcthanegreenspans/"
+    },
+    {
+      "name": "Rotaract Club of Thane Royales",
+      "zone": 2,
+      "area": "Thane",
+      "type": "Community"
+    },
+    {
+      "name": "Rotaract Club of K.C. College of Engineering & Management Studies & Research",
+      "zone": 2,
+      "area": "Thane",
+      "type": "Institution"
+    },
+    {
+      "name": "Rotaract Club of Thane Green City",
+      "zone": 2,
+      "area": "Thane",
+      "type": "Community",
+      "instagram": "https://www.instagram.com/rcthanegreencity/"
+    },
+    {
+      "name": "Rotaract Club of Thane Amara",
+      "zone": 2,
+      "area": "Thane",
+      "type": "Community"
+    },
+    {
+      "name": "Rotaract Club of B. K. Birla College",
+      "zone": 3,
+      "area": "Kalyan",
+      "type": "Institution"
+    },
+    {
+      "name": "Rotaract Club of Dombivli",
+      "zone": 3,
+      "area": "Dombivli",
+      "type": "Community",
+      "instagram": "https://www.instagram.com/rcdombivli/"
+    },
+    {
+      "name": "Rotaract Club of Dombivli East",
+      "zone": 3,
+      "area": "Dombivli",
+      "type": "Community"
+    },
+    {
+      "name": "Rotaract Club of Dombivli Suncity",
+      "zone": 3,
+      "area": "Dombivli",
+      "type": "Community"
+    },
+    {
+      "name": "Rotaract Club of New Kalyan",
+      "zone": 3,
+      "area": "Kalyan",
+      "type": "Community",
+      "instagram": "https://www.instagram.com/rcnewkalyan/"
+    },
+    {
+      "name": "Rotaract Club of Kalyan Heritage City",
+      "zone": 3,
+      "area": "Kalyan",
+      "type": "Community"
+    },
+    {
+      "name": "Rotaract Club of Dombivli Downtown",
+      "zone": 3,
+      "area": "Dombivli",
+      "type": "Community"
+    },
+    {
+      "name": "Rotaract Club of New Dombivli",
+      "zone": 3,
+      "area": "Dombivli",
+      "type": "Community"
+    },
+    {
+      "name": "Rotaract Club of Achievers College",
+      "zone": 3,
+      "area": "Kalyan & Dombivli",
+      "type": "Institution"
+    },
+    {
+      "name": "Rotaract Club of Shivajirao S Jondhale College of Engineering",
+      "zone": 3,
+      "area": "Kalyan & Dombivli",
+      "type": "Institution"
+    },
+    {
+      "name": "Rotaract Club of Saraswathi Vidya Bhawan's College of Pharmacy",
+      "zone": 3,
+      "area": "Kalyan & Dombivli",
+      "type": "Institution"
+    },
+    {
+      "name": "Rotaract Club of Indala Group of Institutes",
+      "zone": 3,
+      "area": "Kalyan & Dombivli",
+      "type": "Institution"
+    },
+    {
+      "name": "Rotaract Club of Ambarnath",
+      "zone": 4,
+      "area": "Ambernath",
+      "type": "Community",
+      "instagram": "https://www.instagram.com/rcambarnath/"
+    },
+    {
+      "name": "Rotaract Club of Ambernath East",
+      "zone": 4,
+      "area": "Ambernath",
+      "type": "Community"
+    },
+    {
+      "name": "Rotaract Club of Ambernath Smart City",
+      "zone": 4,
+      "area": "Ambernath",
+      "type": "Community"
+    },
+    {
+      "name": "Rotaract Club of Badlapur Smart City",
+      "zone": 4,
+      "area": "Badlapur",
+      "type": "Community"
+    },
+    {
+      "name": "Rotaract Club of Ulhasnagar Sapna Garden",
+      "zone": 4,
+      "area": "Ulhasnagar",
+      "type": "Community",
+      "instagram": "https://www.instagram.com/rcusg3142/"
+    }
+  ],
   "_example_club": {
     "name": "Rotaract Club of Example",
     "zone": 1,
     "type": "Community",
-    "area": "Thane West",
+    "area": "Vashi",
     "meets": "Every Saturday, 7:00 PM",
     "instagram": "https://www.instagram.com/example/",
-    "email": "",
     "website": ""
   }
 }
