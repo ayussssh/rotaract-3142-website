@@ -15,7 +15,7 @@ export function createReporter() {
     };
 }
 
-// JSON.parse with a readable message: the line, a pointer to the spot, and the usual cause
+// JSON.parse with a readable message: the line, a pointer to the spot and the usual cause
 function parseJson(file, text, report) {
     try {
         return JSON.parse(text);
@@ -58,7 +58,7 @@ function load(contentDir, name, report, fallback) {
 const asList = value => Array.isArray(value) ? value : value == null || value === "" ? [] : [value];
 const text = value => typeof value === "string" ? value.trim() : value == null ? "" : String(value);
 // An initiative's one-sentence summary is a caption on cards and in heroes, so it drops its full stop ("Teaching and
-// mentoring children in need"). A summary of two or more sentences keeps its punctuation, and so does an ellipsis.
+// mentoring children in need"). A summary of two or more sentences keeps its punctuation and so does an ellipsis.
 const caption = value => /[.!?]\s/.test(value) || value.endsWith("..") ? value : value.replace(/\.$/, "");
 
 function requireText(obj, key, where, report) {

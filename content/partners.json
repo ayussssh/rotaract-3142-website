@@ -1,10 +1,48 @@
 {
-  "partners": [],
-
+  "partners": [
+    { "name": "Spotify", "logo": "media/partners/spotify.webp", "url": "https://open.spotify.com/" },
+    { "name": "McDonald’s", "logo": "media/partners/mcdonalds.webp", "url": "https://www.mcdonaldsindia.com/" },
+    { "name": "Red Bull", "logo": "media/partners/red-bull.webp", "url": "https://www.redbull.com/in-en/" },
+    { "name": "Domino’s", "logo": "media/partners/dominos.webp", "url": "https://www.dominos.co.in/" },
+    { "name": "Decathlon", "logo": "media/partners/decathlon.webp", "url": "https://www.decathlon.in/" },
+    { "name": "Titan", "logo": "media/partners/titan.webp", "url": "https://www.titan.co.in/" },
+    { "name": "Yes Bank", "logo": "media/partners/yes-bank.webp", "url": "https://www.yesbank.in/" },
+    { "name": "HP Gas", "logo": "media/partners/hp-gas.webp", "url": "https://myhpgas.in/" },
+    { "name": "Motul", "logo": "media/partners/motul.webp", "url": "https://www.motul.com/in/en" },
+    { "name": "Radio Mirchi 98.3 FM", "logo": "media/partners/radio-mirchi.webp", "url": "https://www.radiomirchi.com/" },
+    { "name": "Lokmat", "logo": "media/partners/lokmat.webp", "url": "https://www.lokmat.com/" },
+    { "name": "Maharashtra Times", "logo": "media/partners/maharashtra-times.webp", "url": "https://maharashtratimes.com/" },
+    { "name": "Wet’n Joy", "logo": "media/partners/wet-n-joy.webp", "url": "https://wetnjoy.in/" },
+    { "name": "Smaaash", "logo": "media/partners/smaaash.webp", "url": "https://smaaash.in/", "dark": true },
+    { "name": "Sbarro", "logo": "media/partners/sbarro.webp", "url": "https://sbarro.com/" },
+    { "name": "Too Yumm!", "logo": "media/partners/too-yumm.webp", "url": "https://tooyumm.com/", "dark": true },
+    { "name": "Enerzal", "logo": "", "url": "https://www.enerzal.com/" },
+    { "name": "Cloud9", "logo": "media/partners/cloud9.webp", "url": "https://cloud9beverage.com/" },
+    { "name": "Belgian Waffle", "logo": "media/partners/belgian-waffle.webp", "url": "https://www.belgianwaffle.co.in/" },
+    { "name": "Paradise Group", "logo": "media/partners/paradise-group.webp", "url": "https://www.paradisegroup.co.in/", "dark": true },
+    { "name": "Thane Vaibhav", "logo": "media/partners/thane-vaibhav.webp", "url": "https://epaper.thanevaibhav.in/" },
+    { "name": "Great Britain Waffle", "logo": "media/partners/great-britain-waffle.webp", "url": "https://www.greatbritainwaffle.com/", "dark": true },
+    { "name": "Sort My Scene", "logo": "media/partners/sort-my-scene.webp", "url": "https://www.sortmyscene.com/" },
+    { "name": "Good Flippin’ Burgers", "logo": "", "url": "https://www.goodflippinburgers.com/" },
+    { "name": "Bombay Nail Company", "logo": "", "url": "" },
+    { "name": "StudyIn", "logo": "", "url": "" },
+    { "name": "Travassa Holidays", "logo": "media/partners/travassa-holidays.webp", "url": "https://www.travassa.in/" },
+    { "name": "NaturUp", "logo": "media/partners/naturup.webp", "url": "https://naturuphydration.com/" },
+    { "name": "Viral Fission", "logo": "media/partners/viral-fission.webp", "url": "https://www.viralfission.com/" },
+    { "name": "Drewknot", "logo": "media/partners/drewknot.webp", "url": "https://drewknot.com/" },
+    { "name": "Klaw Supergrain Puffs", "logo": "media/partners/klaw.webp", "url": "https://getklaw.com/collections/klaw-puffs" },
+    { "name": "Better Shot", "logo": "media/partners/better-shot.webp", "url": "https://drinkbettershot.com/" },
+    { "name": "Whiff Energizer", "logo": "", "url": "" },
+    { "name": "Mad Machine", "logo": "media/partners/mad-machine.webp", "url": "https://www.instagram.com/_madmachines_/" },
+    { "name": "Trophy Mall, Ulhasnagar", "logo": "media/partners/trophy-mall.webp", "url": "https://trophymall.shop/" },
+    { "name": "Gandhar Cashew Distributor", "logo": "media/partners/gandhar-cashew.webp", "url": "" }
+  ],
   "_example_partner": {
     "name": "Partner name",
     "logo": "media/partners/partner-name.webp",
     "url": "https://partner-website.com",
-    "kind": "Sponsor"
-  }
+    "dark": false,
+    "_dark": "true only for a white logo that needs a dark tile"
+  },
+  "_order": "Most famous first: the home page strip shows the partners with a logo in this order."
 }

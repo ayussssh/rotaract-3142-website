@@ -29,7 +29,7 @@ export function crumbs(items) {
     </ol></nav>`;
 }
 
-export function pageHero(ctx, {crumbs: trail = [], eyebrow, title, lead, actions = "", aside = "", below = ""}) {
+export function pageHero(ctx, {crumbs: trail = [], eyebrow, title, lead, actions = "", aside = "", below = "", region = []}) {
     return html`<section class="phero">
   <div class="phero__glow" aria-hidden="true"></div>
   <div class="phero__grid" aria-hidden="true"></div>
@@ -40,6 +40,7 @@ export function pageHero(ctx, {crumbs: trail = [], eyebrow, title, lead, actions
       ${eyebrow ? html`<p class="eyebrow eyebrow--dark">${eyebrow}</p>` : ""}
       <h1 class="phero__title" data-split>${accent(title)}</h1>
       ${lead ? html`<p class="phero__lead">${lead}</p>` : ""}
+      ${region.length ? html`<p class="hero__region phero__region">${icon("pin", {size: 16})}<span>${region.join(" · ")}</span></p>` : ""}
       ${actions ? html`<div class="phero__actions">${actions}</div>` : ""}
     </div>
     ${aside}
@@ -97,7 +98,7 @@ export function eventCard(event, i, {sizes = "(min-width: 1024px) 30vw, (min-wid
 
 /**
  * A carousel that keeps moving in a loop (site.js clones the cards to close the loop).
- * It eases to a stop on hover, focus or touch, and can be dragged, flung, stepped or paused.
+ * It eases to a stop on hover, focus or touch and can be dragged, flung, stepped or paused.
  * Without JavaScript it is a plain sideways-scrolling row.
  */
 export function eventRail(events, {label = "Initiatives", exclude} = {}) {
@@ -164,7 +165,7 @@ export const teamStory = (team, council) => md(team.intro.text
 const FAN_ROW = {l: 8, m: 6, s: 4};
 
 /**
- * Portraits as prints on a desk: they fan out as the section scrolls in, and any of them can be dragged on top.
+ * Portraits as prints on a desk: they fan out as the section scrolls in and any of them can be dragged on top.
  * Everyone with a photo is shown, in as many rows as the screen needs (rows split as evenly as possible).
  * The first person of each row sits in its middle, the next ones alternate left and right, so the first member
  * of the list is in the middle of the top row. Each print lies on the one to its left, covering only that one's
@@ -236,7 +237,7 @@ export function faqList(items, {name = "faq"} = {}) {
 }
 
 // A quiz question whose answer sits blurred in the card until it is tapped, then clears in place.
-// It is a plain <details>: the blurred copy is part of the <summary> (so tapping it opens the card), and the real
+// It is a plain <details>: the blurred copy is part of the <summary> (so tapping it opens the card) and the real
 // answer below takes exactly the same space, so nothing moves. No JavaScript, next to nothing to load.
 export function quizCard(item, i, {id = `q-${i + 1}`, reveal = true, label = ""} = {}) {
     const answer = linked => {
@@ -292,7 +293,7 @@ export function ctaPanel(ctx, {title = "Find your people. *Serve together.*", te
       <div class="cta__grain" aria-hidden="true"></div>
       <p class="eyebrow eyebrow--dark">Join ${site.nickname}</p>
       <h2 class="cta__title">${accent(title)}</h2>
-      <p class="cta__text">${text ?? `Rotaract is for everyone aged 18 and above. Meet people who care, learn by doing, and leave every place a little better than you found it.`}</p>
+      <p class="cta__text">${text ?? `Rotaract is for everyone aged 16 and above. Meet people who care, learn by doing and leave every place a little better than you found it.`}</p>
       <div class="cta__actions">
         <a class="btn btn--light btn--lg" href="/join" data-magnetic>How to join ${icon("arrow", {size: 18})}</a>
         ${site.contact.email ? html`<a class="btn btn--ghost-dark btn--lg" href="mailto:${site.contact.email}">${icon("mail", {size: 18})} Write to us</a>` : ""}

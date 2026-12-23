@@ -93,24 +93,6 @@ export function homePage(ctx) {
 
 ${marquee(site.marquee)}
 
-<section class="section section--paper" id="growth">
-  <div class="container split split--center">
-    <div class="split__aside">
-      ${sectionHead({eyebrow: "Who we are", title: "Your path to *learning & growth*", lead: about.intro, action: arrowLink("/about", "More about us")})}
-    </div>
-    <div class="split__main" data-reveal>${book(about.pillars, {label: "What Rotaract gives you", theme: "paper"})}</div>
-  </div>
-</section>
-
-<section class="section section--ink" id="thrust">
-  <div class="container split split--center">
-    <div class="split__aside">
-      ${sectionHead({eyebrow: "Focus", title: "Thrust areas *driving* 3142", lead: `${about.thrustAreas.length === 6 ? "Six" : about.thrustAreas.length} areas every club in the district builds its projects around.`, dark: true})}
-    </div>
-    <div class="split__main" data-reveal>${book(about.thrustAreas, {label: "Thrust areas", theme: "ink"})}</div>
-  </div>
-</section>
-
 <section class="section section--paper section--rail" id="initiatives">
   <div class="container">
     ${sectionHead({eyebrow: "Flagship initiatives", title: "Initiatives that *define* us", lead: "From blood donation drives to inter-zone sports and culture, these are the events Rotaractors across the district look forward to every year.", action: arrowLink("/events", "All initiatives")})}
@@ -125,6 +107,24 @@ ${upcoming.length ? html`<section class="section section--paper-2" id="calendar"
   </div>
 </section>` : ""}
 
+<section class="section section--ink" id="thrust">
+  <div class="container split split--center">
+    <div class="split__aside">
+      ${sectionHead({eyebrow: "Focus", title: "Thrust areas *driving* 3142", lead: `${about.thrustAreas.length === 6 ? "Six" : about.thrustAreas.length} areas every club in the district builds its projects around.`, dark: true})}
+    </div>
+    <div class="split__main" data-reveal>${book(about.thrustAreas, {label: "Thrust areas", theme: "ink"})}</div>
+  </div>
+</section>
+
+<section class="section section--paper-2" id="growth">
+  <div class="container split split--center">
+    <div class="split__aside">
+      ${sectionHead({eyebrow: "Who we are", title: "Your path to *learning & growth*", lead: about.intro, action: arrowLink("/about", "More about us")})}
+    </div>
+    <div class="split__main" data-reveal>${book(about.pillars, {label: "What Rotaract gives you", theme: "paper"})}</div>
+  </div>
+</section>
+
 ${council ? html`<section class="section section--ink team-sec" id="team">
   <div class="container team-teaser">
     ${sectionHead({eyebrow: `${council.name ? council.name + " · " : ""}${council.yearLabel}`, title: team.intro.title, dark: true})}
@@ -136,12 +136,23 @@ ${council ? html`<section class="section section--ink team-sec" id="team">
   ${teamFan([leader, ...council.members.filter(m => m !== leader)], {label: `The ${council.yearLabel} core team`})}
 </section>` : ""}
 
-${posts.length ? html`<section class="section section--paper" id="stories">
+${partners.length ? partnersSection(partners) : ""}
+
+${posts.length ? html`<section class="section section--paper-2" id="stories">
   <div class="container">
     ${sectionHead({eyebrow: "Stories", title: "Written by *our* Rotaractors", lead: "Experiences and insights from fellow Rotaractors on the projects and ideas that move them.", action: arrowLink("/blogs", "All stories")})}
     <div class="grid grid--2">${posts.slice(0, 2).map(blogCard)}</div>
   </div>
 </section>` : ""}
+
+${faqs.length ? html`<section class="section section--paper" id="faq">
+  <div class="container split">
+    <div class="split__aside">${sectionHead({eyebrow: "FAQ", title: "Questions, *answered*", lead: "New to Rotaract? Start here.", action: arrowLink("/join#faq", "All questions")})}</div>
+    <div class="split__main">${faqList(faqs.slice(0, 5), {name: "home-faq"})}</div>
+  </div>
+</section>` : ""}
+
+${ctaPanel(ctx)}
 
 ${featured.length ? html`<section class="section section--paper-2" id="resources">
   <div class="container">
@@ -156,17 +167,6 @@ ${quizIndex >= 0 ? html`<section class="section section--paper" id="quiz">
     <div class="split__main">${quizCard(quiz[quizIndex], quizIndex, {id: "quiz-today", label: "Question of the day"})}</div>
   </div>
 </section>` : ""}
-
-${partners.length ? partnersSection(partners) : ""}
-
-${ctaPanel(ctx)}
-
-${faqs.length ? html`<section class="section section--paper" id="faq">
-  <div class="container split">
-    <div class="split__aside">${sectionHead({eyebrow: "FAQ", title: "Questions, *answered*", lead: "New to Rotaract? Start here.", action: arrowLink("/join#faq", "All questions")})}</div>
-    <div class="split__main">${faqList(faqs.slice(0, 5), {name: "home-faq"})}</div>
-  </div>
-</section>` : ""}
 `;
 
     return documentShell(ctx, {
@@ -177,15 +177,53 @@ ${faqs.length ? html`<section class="section section--paper" id="faq">
     });
 }
 
+// A partner's logo (or its name, when there is no logo yet) on a tile; a white logo gets a dark tile
+const partnerLogo = (p, {link = true} = {}) => {
+    const face = p.logo ? img(p.logo, {alt: p.name, sizes: "200px"}) : html`<span class="plogo__name">${p.name}</span>`;
+    const cls = `plogo${p.dark ? " plogo--dark" : ""}`;
+    return link && p.url
+        ? html`<a class="${cls}" href="${safeUrl(p.url)}" target="_blank" rel="noopener" title="${p.name}">${face}</a>`
+        : html`<span class="${cls}" title="${p.name}">${face}</span>`;
+};
+
+// Home: the logos drift past in a slow strip (two copies, so the loop has no seam), in the order of partners.json
+// (most famous first) and only those with a logo; the full list, names included, is on /partners
 function partnersSection(partners) {
+    const withLogo = partners.filter(p => p.logo);
+    const run = html`${(withLogo.length >= 4 ? withLogo : partners).map(p => html`<li>${partnerLogo(p, {link: false})}</li>`)}`;
     return html`<section class="section section--paper" id="partners" aria-labelledby="partners-title">
   <div class="container">
-    ${sectionHead({eyebrow: "Partners", title: "Partners in *service*", id: "partners-title"})}
-    <ul class="partners" data-reveal>
-      ${partners.map(p => html`<li>${p.url ? html`<a href="${safeUrl(p.url)}" target="_blank" rel="noopener" title="${p.name}">${p.logo ? img(p.logo, {alt: p.name, sizes: "180px"}) : p.name}</a>` : p.logo ? img(p.logo, {alt: p.name, sizes: "180px"}) : p.name}</li>`)}
-    </ul>
+    ${sectionHead({eyebrow: "Partners", title: "Brands that *back* us", id: "partners-title", lead: "From global names to local favourites, they have supported our projects and events over the years.", action: arrowLink("/partners", "See all partners")})}
+  </div>
+  <div class="pstrip" data-reveal>
+    <ul class="pstrip__track" aria-label="Our partners">${run}</ul>
+    <ul class="pstrip__track" aria-hidden="true">${run}</ul>
   </div>
 </section>`;
+}
+
+// ---------------------------------------------------------------- Partners
+export function partnersPage(ctx) {
+    const {partners, site} = ctx.data;
+    const body = html`
+${pageHero(ctx, {
+        crumbs: [{name: "Partners", url: "/partners"}], eyebrow: "Partners",
+        title: "Our *partners*",
+        lead: `From global names to local favourites, these brands have backed ${site.name}'s projects and events over the years. Thank you for making the work possible.`,
+        actions: site.contact.email ? html`<a class="btn btn--primary btn--lg" href="mailto:${site.contact.email}?subject=${encodeURIComponent("Partnering with " + site.name)}" data-magnetic>${icon("handshake", {size: 18})} Partner with us</a>` : "",
+    })}
+<section class="section section--paper section--tight-top">
+  <div class="container">
+    <ul class="plogos">${partners.map((p, i) => html`<li data-reveal style="--i:${i % 4}">${partnerLogo(p)}<span class="plogos__name">${p.name}</span></li>`)}</ul>
+  </div>
+</section>
+`;
+    return documentShell(ctx, {
+        path: "/partners", title: "Our partners",
+        description: truncate(`Brands that have partnered with ${site.name}: ${partners.map(p => p.name).join(", ")}.`),
+        jsonld: [seo.breadcrumbs(ctx.data, [{name: "Partners", url: "/partners"}])],
+        body,
+    });
 }
 
 // ---------------------------------------------------------------- About
@@ -569,6 +607,7 @@ ${pageHero(ctx, {
         <span class="rtile__title">${s.platform}</span><span class="rtile__text">${s.handle}</span>
         <span class="rtile__go" aria-hidden="true">${icon("arrow-up-right", {size: 18})}</span></a>`)}
       ${help ? resourceTile({...help, title: "Pranali support", text: "For club officers: questions and issues with Pranali."}, site.social.length) : ""}
+      ${ctx.data.partners.length ? resourceTile({title: "Partner with us", text: "See the brands that have backed the district, and write to us to join them.", url: "/partners", icon: "handshake"}, site.social.length + 1) : ""}
     </div>
   </div>
 </section>
@@ -581,7 +620,7 @@ ${site.region.length ? html`<section class="section section--ink">
 `;
     return documentShell(ctx, {
         path: "/contact", title: "Contact",
-        description: truncate(`Contact ${site.name}: email ${site.contact.email}, or find us on ${site.social.map(s => s.platform).join(", ")}.`),
+        description: truncate(`Contact ${site.name}: email ${site.contact.email} or find us on ${site.social.map(s => s.platform).join(", ")}.`),
         jsonld: [seo.breadcrumbs(ctx.data, [{name: "Contact", url: "/contact"}])],
         body,
     });
@@ -600,7 +639,8 @@ export function joinPage(ctx) {
 ${pageHero(ctx, {
         crumbs: [{name: "Join", url: "/join"}], eyebrow: "Join us",
         title: "Join *Rotaract*",
-        lead: `Rotaract is for everyone aged 18 and above. Find a club in ${site.region.slice(0, 3).join(", ") || "the district"} and beyond, and start serving with people who care.`,
+        lead: `Rotaract is for everyone aged 16 and above. Find a club near you and start serving with people who care.`,
+        region: site.region,
         actions: html`<a class="btn btn--primary btn--lg" href="${safeUrl(joinUrl)}"${linkAttrs(joinUrl)} data-magnetic>I want to join ${icon("arrow", {size: 18})}</a>${clubs.length ? html`<a class="btn btn--ghost-dark btn--lg" href="/clubs">Find a club</a>` : ""}`,
     })}
 <section class="section section--paper">
@@ -608,8 +648,8 @@ ${pageHero(ctx, {
     ${sectionHead({eyebrow: "Who can join", title: "Is Rotaract *for me?*"})}
     <div class="grid grid--3">
       ${[
-        {icon: "users", title: "18 and above", text: "Rotaract is open to everyone aged 18 or older. There is no upper age limit."},
-        {icon: "compass", title: "Community or college", text: "Join a community-based club near home, or an institute-based club at your college."},
+        {icon: "users", title: "16 and above", text: "Rotaract is open to everyone aged 16 and above."},
+        {icon: "compass", title: "Community or college", text: "Join a community-based club near home or an institute-based club at your college."},
         {icon: "globe", title: "Part of something global", text: "Rotaract is part of Rotary International, with clubs in countries around the world."},
     ].map((c, i) => html`<article class="bento__card spot" data-reveal style="--i:${i}"><span class="bento__icon">${icon(c.icon, {size: 24})}</span><h3 class="bento__title">${c.title}</h3><p class="bento__text">${c.text}</p></article>`)}
     </div>
@@ -631,7 +671,7 @@ ${faqs.length ? html`<section class="section section--paper" id="faq">
 `;
     return documentShell(ctx, {
         path: "/join", title: "Join Rotaract",
-        description: truncate(`How to join a Rotaract club in ${site.name}: open to everyone aged 18 and above, with clubs across ${site.region.join(", ")}.`),
+        description: truncate(`How to join a Rotaract club in ${site.name}: open to everyone aged 16 and above, with clubs across ${site.region.join(", ")}.`),
         jsonld: [seo.breadcrumbs(ctx.data, [{name: "Join", url: "/join"}]), seo.faqPage(faqs)],
         body,
     });
@@ -645,7 +685,7 @@ export function clubsPage(ctx) {
 ${pageHero(ctx, {
         crumbs: [{name: "Clubs", url: "/clubs"}], eyebrow: "Club directory",
         title: "Find a *club*",
-        lead: `${clubs.length} Rotaract clubs across ${site.region.join(", ") || "the district"}. Search by name or area, or filter by zone.`,
+        lead: `${clubs.length} Rotaract clubs across ${site.region.join(", ") || "the district"}. Search by name or area or filter by zone.`,
     })}
 <section class="section section--paper">
   <div class="container">
@@ -689,7 +729,7 @@ export function notFoundPage(ctx) {
   <div class="container nf">
     <p class="nf__code" aria-hidden="true">404</p>
     <h1 class="phero__title">This page took a <em>detour</em></h1>
-    <p class="phero__lead">The page you were looking for has moved or never existed. Try a search, or head back home.</p>
+    <p class="phero__lead">The page you were looking for has moved or never existed. Try a search or head back home.</p>
     <div class="phero__actions">
       <a class="btn btn--primary btn--lg" href="/" data-magnetic>Back to home ${icon("arrow", {size: 18})}</a>
       <button class="btn btn--ghost-dark btn--lg" type="button" data-search-open>${icon("search", {size: 18})} Search the site</button>

@@ -7,7 +7,7 @@
       "category": "Culture",
       "summary": "Four zones, one stage: a celebration of culture and talent",
       "description": [
-        "R.E.D is an electrifying cultural event built around spirited competitions between the four zones of District 3142. It celebrates diversity and creativity, and showcases the traditions and talents of each zone.",
+        "R.E.D is an electrifying cultural event built around spirited competitions between the four zones of District 3142. It celebrates diversity and creativity and showcases the traditions and talents of each zone.",
         "Rotaractors bring their cultural heritage and artistic expression to one stage, building unity, pride and friendship across the Rotaract community."
       ],
       "image": "media/events/red.webp",
@@ -76,10 +76,26 @@
         "Lead Summit brings together the presidents, secretaries and board members of clubs across District 3142 to prepare for the Rotaract year.",
         "Through sessions with district leaders and experienced Rotaractors, it gives club leaders the skills, ideas and connections to run strong, service-driven clubs."
       ],
-      "image": "",
-      "imageAlt": "",
+      "image": "media/events/lead-summit.webp",
+      "imageAlt": "Club leaders in sessions and group photos at Lead Summit 2026-27",
       "albumUrl": "",
       "highlightsUrl": "https://www.instagram.com/s/aGlnaGxpZ2h0OjE4MTIyMTMyMzU2NzEzNTkz?story_media_id=3887321689209981247",
+      "facts": [],
+      "showInHero": false
+    },
+    {
+      "slug": "district-conference",
+      "title": "District Conference",
+      "fullForm": "",
+      "category": "Conference",
+      "summary": "The district comes together to celebrate the year",
+      "description": [
+        "The District Conference brings Rotaractors from clubs across District 3142 together for an evening of performances, speakers and recognition."
+      ],
+      "image": "media/events/district-conference.webp",
+      "imageAlt": "Rotaractors on stage, performing and receiving recognition at the District Conference",
+      "albumUrl": "",
+      "highlightsUrl": "",
       "facts": [],
       "showInHero": false
     },
@@ -98,8 +114,8 @@
       "albumUrl": "",
       "highlightsUrl": "",
       "websiteUrl": "https://sites.google.com/view/elevate-rotaract3142/home",
-      "whatsappUrl": "",
-      "whatsappNote": "",
+      "whatsappUrl": "https://chat.whatsapp.com/DLUM5h87OHbBbn8HpQwVqG",
+      "whatsappNote": "Openings, internships and updates from Elevate are shared in this group.",
       "facts": [],
       "showInHero": false
     },
@@ -128,7 +144,7 @@
       "summary": "Discovering Mumbai together during Ganesh Chaturthi",
       "description": [
         "Hosted by District 3142, Explore 3142 brings Rotaractors from various clubs together to experience the vibrant city of Mumbai during Ganesh Chaturthi.",
-        "Participants immerse themselves in the festivities, explore the city's iconic landmarks, bustling markets and historic sites, and connect with the local community. It is a journey of discovery, cultural exchange and celebration that strengthens the bonds within the global Rotaract family."
+        "Participants immerse themselves in the festivities, explore the city's iconic landmarks, bustling markets and historic sites and connect with the local community. It is a journey of discovery, cultural exchange and celebration that strengthens the bonds within the global Rotaract family."
       ],
       "image": "media/events/explore.webp",
       "imageAlt": "Rotaractors celebrating Ganesh Chaturthi during Explore 3142",
@@ -152,7 +168,7 @@
       "albumUrl": "",
       "highlightsUrl": "https://www.instagram.com/s/aGlnaGxpZ2h0OjE3ODc3MDAyMTk5NTA1NDUz?story_media_id=3932402659755661604",
       "whatsappUrl": "https://chat.whatsapp.com/BAMWGCuJ6QiCRC6unUs8aY",
-      "whatsappNote": "Need blood, or want to donate? Patients' families and donors find each other in this group.",
+      "whatsappNote": "Need blood or want to donate? Patients' families and donors find each other in this group.",
       "facts": [],
       "showInHero": true
     },

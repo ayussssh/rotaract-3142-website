@@ -389,6 +389,7 @@ a.pill:hover { background: rgba(255, 255, 255, .13); }
 .hero__actions, .phero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
 .hero__region { display: flex; align-items: flex-start; gap: 8px; margin-top: 40px; font-size: .88rem; color: var(--on-ink-3); max-width: 46ch; }
 .hero__region .icon { margin-top: 3px; color: var(--cran-300); }
+.phero__region { margin-top: 18px; max-width: 60ch; font-size: .95rem; color: var(--on-ink-2); }
 
 .hero__stage { position: relative; justify-self: end; width: 100%; }
 .stage {
@@ -991,7 +992,7 @@ html:not(.js) .book__page--left, html:not(.js) .book__face--back, html:not(.js) 
 }
 /* "Hide answer" sits on the dashed line, right above the answer, in the same place on every card, so the answer keeps
    its full width. It belongs to the <summary> (so it works without JavaScript) and hangs below it: the divider is 20px
-   under the question (12px padding + 8px margin), and the 30px pill is centred on it.
+   under the question (12px padding + 8px margin) and the 30px pill is centred on it.
    z-index keeps it above the answer, so a tap lands on it; ::after widens the tap area to 44px without making it look bigger. */
 .qcard__hide {
     position: absolute; z-index: 2; top: calc(100% + 20.5px - 15px); right: var(--p);
@@ -1073,8 +1074,8 @@ html:not(.js) .book__page--left, html:not(.js) .book__face--back, html:not(.js) 
 .avenue__caption { display: none; }
 
 @media (hover: hover) and (pointer: fine) and (min-width: 961px) {
-    /* The card is a box seen from the front: the picture (with the name over a dark fade) faces you, and the text is the
-       right-hand side. Both faces share one grid cell, so the card is as tall as its text needs (at least 3 : 4.3), and
+    /* The card is a box seen from the front: the picture (with the name over a dark fade) faces you and the text is the
+       right-hand side. Both faces share one grid cell, so the card is as tall as its text needs (at least 3 : 4.3) and
        translateZ(50cqi) puts each face half the card's width away from the middle. Pointing at the card turns the box a
        quarter turn to the text. */
     .avenue--turns { perspective: 1300px; container-type: inline-size; cursor: default; }
@@ -1181,11 +1182,32 @@ html:not(.js) .book__page--left, html:not(.js) .book__face--back, html:not(.js) 
 .club__links a { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line-strong); transition: background-color .3s, color .3s; }
 .club__links a:hover { background: var(--cran); color: #fff; box-shadow: none; }
 
-.partners { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; }
-.partners li { display: grid; place-items: center; height: 110px; padding: 20px; border-radius: 18px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); font-weight: 600; text-align: center; }
-.partners a { display: grid; place-items: center; width: 100%; height: 100%; }
-.partners img { max-width: 100%; max-height: 56px; width: auto; height: auto; filter: grayscale(1); opacity: .7; transition: filter .4s, opacity .4s; }
-.partners li:hover img { filter: none; opacity: 1; }
+/* partners: logos on white tiles, grey until hovered or tapped (a white logo sits on a dark tile instead) */
+.plogo { display: grid; place-items: center; width: 100%; height: 100%; padding: 10px 12px; border-radius: 18px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); -webkit-tap-highlight-color: transparent; }
+.plogo--dark { background: #1b1a22; box-shadow: none; }
+.plogo img { width: auto; height: auto; max-width: 94%; max-height: var(--logo-h, 60px); object-fit: contain; filter: grayscale(1) contrast(1.1); opacity: .85; transition: filter .4s, opacity .4s, scale .4s var(--ease-out); }
+.plogo--dark img { opacity: .92; }
+.plogo:focus-visible img, .plogo.is-lit img { filter: none; opacity: 1; scale: 1.06; }
+@media (hover: hover) { .plogo:hover img { filter: none; opacity: 1; scale: 1.04; } .plogo:hover .plogo__name { color: var(--text); } }
+/* phones: site.js lights the logo nearest the middle of the screen (.is-lit) as the strip drifts or the page scrolls */
+.plogo__name { font-weight: 700; font-size: 1.05rem; letter-spacing: -.02em; text-align: center; color: var(--text-2); line-height: 1.2; }
+
+/* home: a slow strip of logos that loops without a seam and pauses under the pointer */
+.pstrip { display: flex; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; margin-top: clamp(4px, 1vw, 12px); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.pstrip__track { display: flex; flex: none; gap: 14px; padding-right: 14px; animation: pstrip 90s linear infinite; }
+/* with JavaScript the strip is moved by site.js instead, so a swipe can push it along */
+.js .pstrip__track { animation: none; will-change: transform; }
+.pstrip img { -webkit-user-drag: none; pointer-events: none; }
+@keyframes pstrip { to { transform: translateX(-100%); } }
+@media (hover: hover) { .pstrip:hover .pstrip__track { animation-play-state: paused; } }
+.pstrip li { --logo-h: clamp(58px, 5.6vw, 78px); flex: none; width: clamp(150px, 15vw, 200px); height: clamp(84px, 8vw, 104px); }
+
+/* partners page: a grid of tiles, each with its name below */
+.plogos { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: clamp(12px, 1.6vw, 20px); }
+.plogos li { display: grid; gap: 10px; }
+.plogos .plogo { --logo-h: clamp(74px, 7vw, 100px); height: clamp(110px, 10vw, 132px); }
+.plogos__name { font-size: .86rem; text-align: center; color: var(--text-2); }
+@media (max-width: 640px) { .plogos { grid-template-columns: repeat(2, minmax(0, 1fr)); } .plogos .plogo { --logo-h: 72px; height: 100px; padding: 8px 10px; } }
 
 /* ---------------------------------------------------------------- 404 */
 .phero--404 { min-height: 100svh; display: flex; align-items: center; }
@@ -1335,7 +1357,8 @@ html:not(.js) .book__page--left, html:not(.js) .book__face--back, html:not(.js) 
     .cal__date { justify-self: start; grid-auto-flow: column; align-items: baseline; gap: 10px; padding: 10px 16px; }
     .cal__mon { margin-top: 0; }
     .faq__a { padding-right: 8px; }
-    .footer__grid { grid-template-columns: 1fr; gap: 32px; }
+    .footer__grid { grid-template-columns: 1fr 1fr; gap: 32px 20px; }
+    .footer__brand, .footer__grid > .footer__col:last-child { grid-column: 1 / -1; }
     .hero__actions .btn, .phero__actions .btn, .cta__actions .btn { flex: 1 1 auto; }
     .shead { margin-bottom: 32px; }
     .palette { margin-top: 10px; max-height: calc(100svh - 20px); }
@@ -1348,7 +1371,8 @@ html:not(.js) .book__page--left, html:not(.js) .book__face--back, html:not(.js) 
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
     .js [data-reveal], .js [data-split] .w, .js [data-split]:not(.is-ready) { opacity: 1; transform: none; filter: none; }
-    .marquee__track, .badge__ring, .phero__glow, .cta__orb { animation: none !important; }
+    .marquee__track, .pstrip__track, .badge__ring, .phero__glow, .cta__orb { animation: none !important; }
+    html:not(.js) .pstrip { overflow-x: auto; } html:not(.js) .pstrip__track[aria-hidden] { display: none; }
     .stage__frame img { transform: none !important; }
     .js .fan { --p: 1; }
 }
@@ -1356,4 +1380,35 @@ html:not(.js) .book__page--left, html:not(.js) .book__face--back, html:not(.js) 
 @media print {
     .nav, .menu, .progress, .player, .toast, .palette, .marquee, .hero__scroll, .badge { display: none !important; }
     .hero, .phero, .section--ink, .footer, .cta { background: #fff !important; color: #000 !important; }
+}
+
+/* ---------------------------------------------------------------- touch screens
+   Fingers need about 44px to hit a link reliably: the small text links get taller tap areas without looking
+   different, and the smallest uppercase labels move up to 12px so they stay readable on a phone. */
+@media (pointer: coarse) {
+    .footer__col { gap: 0; }
+    .footer__col h2 { margin-bottom: 6px; }
+    .footer__col a, .footer__col button { padding-block: 9px; }
+    .crumbs a { display: inline-block; padding-block: 12px; margin-block: -12px; }
+    .alink { min-height: 44px; }
+    .contact__address { padding-block: 8px; }
+}
+@media (max-width: 640px) {
+    .chip, .stage__label { font-size: .75rem; }
+    .timeline__tag { font-size: .75rem; }
+    .article__meta li > span { font-size: .75rem; }
+}
+
+/* ---------------------------------------------------------------- home page on phones: shorter, nothing lost
+   Each of these sections links to its full page, so phones show a taste: one story, four resources, four questions. */
+@media (max-width: 640px) {
+    #stories .grid > :nth-child(n + 2) { display: none; }
+    #resources .grid > :nth-child(n + 5) { display: none; }
+    details[name="home-faq"]:nth-of-type(n + 5) { display: none; }
+    /* resource tiles: icon beside the title instead of on a row of its own */
+    .rtile { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 14px; row-gap: 4px; padding: 18px; align-items: center; min-height: 0; }
+    .rtile__icon { grid-column: 1; grid-row: 1 / span 2; width: 44px; height: 44px; border-radius: 13px; margin-bottom: 0; align-self: start; }
+    .rtile__title { grid-column: 2; grid-row: 1; font-size: 1.06rem; }
+    .rtile__text { grid-column: 2 / -1; grid-row: 2; font-size: .9rem; }
+    .rtile__go { grid-column: 3; grid-row: 1; width: 32px; height: 32px; }
 }

@@ -260,7 +260,7 @@ for (const rail of $$("[data-rail]")) {
     const toggle = $("[data-rail-toggle]", rail);
     if (!originals.length) continue;
 
-    const SPEED = 38;                         // px per second
+    const SPEED = 33;                         // px per second (slow enough to look at each photo)
     const HOLD = 2800;                        // ms to wait after a touch before moving again
     let loop = 0, x = 0, speed = 0, velocity = 0, last = 0;
     let playing = !reduceMotion.matches, hovering = false, focused = false, visible = false, running = false;
@@ -415,7 +415,7 @@ for (const bookEl of $$("[data-book]")) {
     const live = $("[data-book-live]", bookEl);
     const titles = $$(".book__title", bookEl).map(h => h.textContent.trim());
     const total = pages.length;
-    const TURN = 950, RIFFLE_GAP = 150;                      // ms: one page turn (as in the CSS), and between riffled pages
+    const TURN = 950, RIFFLE_GAP = 150;                      // ms: one page turn (as in the CSS) and between riffled pages
     const cards = () => cardsQuery.matches;
     let current = 0, seq = 0, inFlight = 0, used = false, inView = false;
     const timers = new Map();
@@ -523,7 +523,7 @@ for (const bookEl of $$("[data-book]")) {
         });
     });
 
-    // First time in view: the top page lifts a little and falls back, and once more a few seconds later if still untouched
+    // First time in view: the top page lifts a little and falls back and once more a few seconds later if still untouched
     const peek = () => {
         const top = sheets[current];
         if (used || !inView || cards() || reduceMotion.matches || !top || top.classList.contains("is-turning")) return;
@@ -737,6 +737,85 @@ for (const fan of $$("[data-fan]")) {
     });
 }
 
+/* ---------------------------------------------------------------- partners: drifting logo strip and the lit logo
+   The home strip drifts left on its own (not with reduced motion) and can be swiped or dragged: the push carries on,
+   then eases back to the drift. On touch screens the logo nearest the middle is lit up (.is-lit) in full colour. */
+const touchScreen = matchMedia("(hover: none)");
+// The strip lights the one logo nearest the middle; a grid lights the whole row nearest the middle of the screen,
+// since on a two-column phone grid no single tile is in the middle (it would always pick the same column)
+const lightNearest = (tiles, axis) => {
+    if (!touchScreen.matches) return;
+    const cx = innerWidth / 2, cy = innerHeight / 2;
+    let best = null, bestD = Infinity;
+    const boxes = tiles.map(t => [t, t.getBoundingClientRect()]);
+    for (const [, r] of boxes) {
+        if (r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth) continue;
+        const d = axis === "x" ? Math.abs(r.left + r.width / 2 - cx) : Math.abs(r.top + r.height / 2 - cy);
+        if (d < bestD) { bestD = d; best = r; }
+    }
+    for (const [t, r] of boxes) t.classList.toggle("is-lit", !!best && (axis === "x" ? r === best : Math.abs(r.top - best.top) < 4));
+};
+
+for (const strip of $$(".pstrip")) {
+    const tracks = $$(".pstrip__track", strip);
+    const tiles = $$(".plogo", strip);
+    const drift = reduceMotion.matches ? 0 : -30;   // px per second: a calm logo wall
+    let x = 0, v = drift, width = tracks[0].offsetWidth, last = 0, visible = false, hovering = false, drag = null;
+    new ResizeObserver(() => { width = tracks[0].offsetWidth; }).observe(tracks[0]);
+    const place = () => {
+        if (width) { x %= width; if (x > 0) x -= width; }
+        for (const t of tracks) t.style.transform = `translate3d(${x}px,0,0)`;
+        lightNearest(tiles, "x");
+    };
+    const frame = now => {
+        const dt = Math.min(.05, (now - (last || now)) / 1000); last = now;
+        if (!drag) {
+            const target = hovering ? 0 : drift;
+            v += (target - v) * Math.min(1, dt * 2.2);    // a push slows back down to the drift
+            x += v * dt;
+        }
+        place();
+        if (visible) requestAnimationFrame(frame); else last = 0;
+    };
+    new IntersectionObserver(([e]) => { const was = visible; visible = e.isIntersecting; if (visible && !was) requestAnimationFrame(frame); }).observe(strip);
+    if (finePointer.matches) { strip.addEventListener("pointerenter", () => { hovering = true; }); strip.addEventListener("pointerleave", () => { hovering = false; }); }
+
+    strip.addEventListener("pointerdown", e => {
+        if (e.button !== 0) return;
+        drag = {x0: e.clientX, y0: e.clientY, start: x, lastX: e.clientX, lastT: e.timeStamp, vel: 0, horizontal: e.pointerType === "mouse"};
+        if (drag.horizontal) strip.setPointerCapture(e.pointerId);
+    });
+    strip.addEventListener("pointermove", e => {
+        if (!drag) return;
+        if (!drag.horizontal) {
+            // a mostly sideways move is a swipe of the strip; a mostly up-and-down one scrolls the page
+            const dx = Math.abs(e.clientX - drag.x0), dy = Math.abs(e.clientY - drag.y0);
+            if (dx < 6 && dy < 6) return;
+            if (dy > dx) { drag = null; return; }
+            drag.horizontal = true; strip.setPointerCapture(e.pointerId);
+        }
+        const dt = Math.max(1, e.timeStamp - drag.lastT) / 1000;
+        drag.vel = drag.vel * .5 + ((e.clientX - drag.lastX) / dt) * .5;
+        drag.lastX = e.clientX; drag.lastT = e.timeStamp;
+        x = drag.start + (e.clientX - drag.x0);
+    });
+    const release = () => { if (drag?.horizontal) v = Math.max(-2400, Math.min(2400, drag.vel)); drag = null; };
+    strip.addEventListener("pointerup", release);
+    strip.addEventListener("pointercancel", release);
+    place();
+}
+
+// Partners page: light the tile nearest the middle of the screen as the page scrolls
+const logoGrid = $(".plogos");
+if (logoGrid) {
+    const tiles = $$(".plogo", logoGrid);
+    let queued = 0;
+    const update = () => { queued = 0; lightNearest(tiles, "xy"); };
+    addEventListener("scroll", () => { queued ||= requestAnimationFrame(update); }, {passive: true});
+    addEventListener("resize", () => { queued ||= requestAnimationFrame(update); });
+    update();
+}
+
 /* ---------------------------------------------------------------- toast & copy */
 const toastEl = $("[data-toast]");
 let toastTimer;
@@ -865,7 +944,7 @@ if (palette) {
         }
         selected = 0;
         if (!matches.length) {
-            results.innerHTML = `<p class="palette__empty">Nothing found for “${escapeHtml(input.value)}”. Try another word, or <a href="/contact">ask us</a>.</p>`;
+            results.innerHTML = `<p class="palette__empty">Nothing found for “${escapeHtml(input.value)}”. Try another word or <a href="/contact">ask us</a>.</p>`;
             input.removeAttribute("aria-activedescendant");
             return;
         }

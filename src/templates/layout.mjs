@@ -10,6 +10,7 @@ export function navItems(data) {
         data.clubs.length ? {label: "Clubs", url: "/clubs"} : null,
         {label: "Resources", url: "/resources"},
         data.posts.length ? {label: "Stories", url: "/blogs"} : null,
+        data.partners.length ? {label: "Partners", url: "/partners"} : null,
         {label: "Contact", url: "/contact"},
     ].filter(Boolean);
 }

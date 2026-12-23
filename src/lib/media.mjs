@@ -48,7 +48,7 @@ export function driveFileId(url) {
 }
 export const isDriveFolder = url => /drive\.google\.com\/drive\/(u\/\d+\/)?folders\//.test(String(url ?? ""));
 
-// The saved copy of a Drive photo (see drive.mjs), or null when it has not been downloaded yet
+// The saved copy of a Drive photo (see drive.mjs) or null when it has not been downloaded yet
 export function readDriveCopy(dir, id) {
     try { return JSON.parse(fs.readFileSync(path.join(dir, id, "copy.json"), "utf8")); } catch { return null; }
 }
@@ -58,7 +58,7 @@ const srcsetOf = variants => variants.map(v => `${v.url} ${v.width}w`).join(", "
 
 /**
  * Turns an image value from content into something the templates can render.
- * Accepts a path inside content/ (media/team/name.webp), a Google Drive share link, or any https:// image URL.
+ * Accepts a path inside content/ (media/team/name.webp), a Google Drive share link or any https:// image URL.
  * For a local file, siblings named name-400.webp / name-600.webp / name-800.webp / name-1200.webp become a responsive
  * srcset automatically, so each screen downloads the smallest copy that still looks sharp.
  * Drive photos are served from the copies the build saved (drive = {dir, needed, failures, files}): an id with no

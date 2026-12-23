@@ -7,7 +7,7 @@ You never have to touch the code. Change a file, check it, publish it.
 content/
   site.json        name, email, social links, Pranali and form links, announcement bar, anthem
   stats.json       the big numbers (members, clubs, ...)
-  team.json        core team for each Rotary year, and the list of DRRs
+  team.json        core team for each Rotary year and the list of DRRs
   events.json      flagship initiatives and the event calendar
   about.json       values, pillars, thrust areas, avenues, year theme
   resources.json   the Resources page: Pranali, toolkit, brand files
@@ -22,7 +22,7 @@ content/
 ## The 3-step routine
 
 1. **Edit** the file in any text editor (VS Code is the easiest; it highlights mistakes). On GitHub you can also click a file, then the pencil icon.
-2. **Check** your change: run `node build.mjs --check`. It lists every problem with the file and line, in plain words, and changes nothing.
+2. **Check** your change: run `node build.mjs --check`. It lists every problem with the file and line, in plain words and changes nothing.
    To see the site, run `node serve.mjs` and open http://localhost:3142. It reloads by itself each time you save.
 3. **Publish**: commit to `main` on GitHub. The site rebuilds and goes live in about two minutes.
    If anything is wrong, nothing is published and the old site stays up.
@@ -30,7 +30,7 @@ content/
 ## Five rules that prevent almost every error
 
 1. Text goes in "straight double quotes". Curly quotes from Word or WhatsApp (“like this”) break the file.
-2. Put a comma between items, and **no** comma after the last item before `}` or `]`.
+2. Put a comma between items and **no** comma after the last item before `}` or `]`.
 3. Numbers that are counted go in **without** quotes: `"value": 2000`, not `"value": "2000"`.
 4. Dates are always **DD/MM/YYYY**: `"date": "18/01/2027"`. The site shows them the same way.
 5. Rotary years are written `"2026-27"`. The site works out the current Rotary year (July to June) by itself.
@@ -53,7 +53,7 @@ When the year changes, the build shows yellow reminders until these are done. Th
 - [ ] **resources.json**: update the toolkit link and its title (for example "Toolkit 2027–28").
 - [ ] **events.json**: add the year's dates to `"calendar"`.
 - [ ] **site.json**: check the email, social links, `joinForm` and `councilApplications` links.
-- [ ] **quiz.json**: update the questions about the President of Rotary International, the club and member counts, and anything else tied to the Rotary year.
+- [ ] **quiz.json**: update the questions about the President of Rotary International, the club and member counts and anything else tied to the Rotary year.
 
 ## Common tasks
 
@@ -62,7 +62,7 @@ When the year changes, the build shows yellow reminders until these are done. Th
 `stats.json`:
 
 ```json
-{"value": 2500, "suffix": "+", "label": "Members registered"}
+{"value": 3000, "suffix": "+", "label": "Members registered"}
 ```
 
 Numbers of 1,000 and above show in short form (2500 becomes "2.5k+") so that four fit side by side. Add `"prefix": "₹"` for money.
@@ -114,9 +114,9 @@ There are three ways to give any `image`, `photo` or `logo` field a picture:
 
 1. Keep the website photos in a Drive folder that belongs to the **district account**, not someone's personal Drive,
    for example `Website photos/2026-27/Core team`. Photos in a personal Drive disappear when that person deletes them
-   or leaves, and the next build then stops with an error.
+   or leaves and the next build then stops with an error.
 2. Share the folder as **"Anyone with the link" → Viewer** (Share → General access). Every photo inside it is then shared too.
-3. For each person, right-click their photo → Share → **Copy link**, and paste it as their `"photo"`:
+3. For each person, right-click their photo → Share → **Copy link** and paste it as their `"photo"`:
    ```json
    { "name": "Full Name", "prefix": "Rtr.", "role": "District Secretary", "group": "Leadership",
      "photo": "https://drive.google.com/file/d/1AbC...xyz/view?usp=sharing" }
@@ -128,9 +128,9 @@ pixels wide) and the website serves those copies. Visitors never load anything f
 nobody needs to resize or compress anything. JPG, PNG and iPhone HEIC photos all work; any size is fine.
 
 - **Changed a photo in Drive?** Using "Manage versions" keeps the same link: the site picks it up in the nightly rebuild
-  (01:00), or straight away if you run the workflow on GitHub (Actions → Build and deploy → Run workflow). A new photo
+  (01:00) or straight away if you run the workflow on GitHub (Actions → Build and deploy → Run workflow). A new photo
   with a new link: paste the new link.
-- **"links to a Google Drive file the website cannot open"**: the photo is not shared as "Anyone with the link", or the
+- **"links to a Google Drive file the website cannot open"**: the photo is not shared as "Anyone with the link" or the
   link is of a folder or a document. Nothing is published until it is fixed, so the live site is never left with a broken photo.
 - On your own computer the downloaded copies are kept in `.cache/drive/` and refreshed once a day. Delete that folder to
   download everything again.
@@ -159,7 +159,7 @@ Leave it empty and the page links to the district's Instagram profile instead.
 
 An initiative with its own WhatsApp group (Drop of Hope has one for blood requests and donors) can add `"whatsappUrl"` (the
 group's invite link; delete anything after `?`) and `"whatsappNote"` (one sentence on who the group is for). The page then leads
-with a "Join the WhatsApp group" button, shows the note under the buttons, and lists the group under "At a glance". If the
+with a "Join the WhatsApp group" button, shows the note under the buttons and lists the group under "At a glance". If the
 invite link is reset in WhatsApp, the old one stops working, so update it here too.
 
 An initiative with its own website (Elevate has a Google Site) can add `"websiteUrl"`: its page then leads with a
@@ -190,13 +190,13 @@ An initiative with its own website (Elevate has a Google Site) can add `"website
 
 ### Add a flagship initiative
 
-`events.json` → `"flagships"`. The `slug` becomes the web address (`"slug": "red"` → rotaract3142.org/events/red), so keep it short, lowercase, with dashes, and never change it once published.
+`events.json` → `"flagships"`. The `slug` becomes the web address (`"slug": "red"` → rotaract3142.org/events/red), so keep it short, lowercase, with dashes and never change it once published.
 
 - `category` makes the filter buttons on the Initiatives page.
 - `summary` is the line under the name on every card and in the home page slideshow. Keep it to one short sentence of
   under about 55 characters (6 to 9 words), so it is never cut off on phones; the check warns above 60. The longer
   story goes in `description`. Leave off the full stop: it reads as a caption ("Teaching and mentoring children in
-  need"), and the site removes a final full stop anyway so every card matches.
+  need") and the site removes a final full stop anyway so every card matches.
 - `fullForm` (optional) is what an acronym stands for, such as "Rotaract Initiative for Sports Excellence" for R.I.S.E.
   It shows on the initiative's own page and in search. Leave it empty when the name is not an acronym.
 - `description` is a list of paragraphs.
@@ -219,11 +219,11 @@ It disappears by itself after the `until` date.
 
 ### Add clubs or partners
 
-Copy `_example_club` in `clubs.json` (or `_example_partner` in `partners.json`) into the list. The Clubs page, with its menu link, appears as soon as there is one club; it has a search box and zone filters. The Partners section appears on the home page as soon as there is one partner. A partner without a logo shows its name instead.
+Copy `_example_club` in `clubs.json` (or `_example_partner` in `partners.json`) into the list. The Clubs page, with its menu link, appears as soon as there is one club; it has a search box and zone filters. As soon as there is one partner, the home page shows a scrolling strip of logos and the site gets a Partners page (/partners), linked from the footer and the Contact page. A partner without a logo shows its name instead. Logos: save them in `content/media/partners/` as `.webp`, about 160px tall, with the empty edges cropped off; they are shown in grey and turn to colour on hover. For a white logo add `"dark": true` so it sits on a dark tile.
 
 ### Change links on the Resources page
 
-`resources.json` → `"groups"` → `"items"`. Each item has `title`, `text`, `url`, an `icon`, and optionally `"featured": true` (shown on the home page) or `"download": true` (for files in `media/`).
+`resources.json` → `"groups"` → `"items"`. Each item has `title`, `text`, `url`, an `icon` and optionally `"featured": true` (shown on the home page) or `"download": true` (for files in `media/`).
 
 ### Quiz questions
 
@@ -242,7 +242,7 @@ answer, to teach something more) and an optional `topic`. Copy `_example_questio
 - The quiz page shows the questions in a new random order on every visit, numbered as they appear. (If a browser
   has JavaScript switched off, it shows them in the order you list them.)
 - When two or more topics are used, the quiz page shows a filter button for each topic. Keep the spelling of a topic
-  exactly the same every time, or it becomes a second button.
+  exactly the same every time or it becomes a second button.
 - The home page shows one question as the question of the day, a different one each day (the site rebuilds every night).
 - The quiz page, its footer link and the home page question appear only while the list has at least one question.
 - Answers and facts can use `**bold**`, `*italic*` and links. Questions are plain text.
@@ -254,14 +254,14 @@ answer, to teach something more) and an optional `topic`. Copy `_example_questio
 `about.json` → `"pillars"` and `"thrustAreas"`: each has a `title`, an `icon` and a `text`. On the home page they are the pages of a book
 that visitors turn by clicking (on phones, a row of cards to swipe), so keep each `text` under about 30 words (the check warns if
 one is too long to fit on its page). Add, remove or reorder entries freely: the page numbers, the "Next: …" line and the count
-follow by themselves. On the About page the pillars are cards, and the thrust areas are the slices of a pie: pointing at a
+follow by themselves. On the About page the pillars are cards and the thrust areas are the slices of a pie: pointing at a
 slice (tapping it on phones) slides it out and shows its `text` beside the pie. Each thrust area needs an `icon`, which also
 appears on its slice. The pie works for any number of areas, but slice names stay readable up to about eight; on phones the
 slices show only their icons.
 
 `about.json` → `"avenues"`: each has a `title`, a `text` (one sentence), an `icon` and an `image`. On a computer each avenue
 is a card showing its picture with the name over it; pointing at it turns the card like a cube to show the text. On tablets the picture
-is a banner above the text, and on phones a small thumbnail beside it. The pictures that come with the site are drawings
+is a banner above the text and on phones a small thumbnail beside it. The pictures that come with the site are drawings
 in `media/avenues/` (tall, 600 × 880); to use a photo instead, put its path or a Google Drive link in `image`, the same as
 for team photos. Pick tall photos with the subject in the upper half, since tablets crop to the top part.
 
@@ -271,7 +271,7 @@ Fields called `icon` take one of these names:
 
 arrow, arrow-up-right, search, mail, phone, instagram, linkedin, x, facebook, youtube, calendar, pin, clock, folder, file, form, download, login, bulb, eye, eye-off, help, users, sparkle, briefcase, network, globe, trophy, flag, leaf, trending, heart, book, megaphone, link, copy, check, music, image, box, idcard, compass, star, handshake, quote
 
-A misspelt name is reported by the check, and a default icon is used meanwhile.
+A misspelt name is reported by the check and a default icon is used meanwhile.
 
 ### Site-wide details
 
@@ -283,9 +283,9 @@ A misspelt name is reported by the check, and a default icon is used meanwhile.
 
 The message names the file, the line and what to do. The most common ones:
 
-- **"is not valid JSON"** on line N: look at the end of the line **above** N for a missing comma, or for a comma before `}`.
-- **"does not exist"**: the photo path has a typo, or the file is not in `content/media/`. Paths are case-sensitive on the server.
+- **"is not valid JSON"** on line N: look at the end of the line **above** N for a missing comma or for a comma before `}`.
+- **"does not exist"**: the photo path has a typo or the file is not in `content/media/`. Paths are case-sensitive on the server.
 - **"is a Google Drive folder link"**: an image field needs a link to one photo, not a folder.
-- **"links to a Google Drive file the website cannot open"**: share the photo (or its folder) as "Anyone with the link", and check the link is of a photo.
-- **"could not be downloaded from Google Drive"**: no internet, or Drive was busy. Build again in a few minutes.
+- **"links to a Google Drive file the website cannot open"**: share the photo (or its folder) as "Anyone with the link" and check the link is of a photo.
+- **"could not be downloaded from Google Drive"**: no internet or Drive was busy. Build again in a few minutes.
 - **Yellow warnings** (the newest council is from last year, a photo is too large, a photo has no description) do not block publishing, but fix them when you can.

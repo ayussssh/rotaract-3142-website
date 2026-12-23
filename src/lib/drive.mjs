@@ -1,5 +1,5 @@
-// Photos that content/ links from Google Drive are downloaded while the site is built, and the site serves its own
-// small copies. Visitors never load anything from Drive, so the pages stay fast even if Drive is slow, and a team
+// Photos that content/ links from Google Drive are downloaded while the site is built and the site serves its own
+// small copies. Visitors never load anything from Drive, so the pages stay fast even if Drive is slow and a team
 // can keep its photos in Drive instead of adding files to the code.
 //
 // Google resizes the photo on its side (400, 600, 800 and 1200 px wide), so no image tools are needed here.

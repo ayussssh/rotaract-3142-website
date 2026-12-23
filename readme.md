@@ -18,7 +18,7 @@ node build.mjs          # build the site into dist/
 
 ## Publish
 
-Pushing to `main` runs [.github/workflows/deploy.yml](.github/workflows/deploy.yml): it builds the site, and deploys `dist/` to Firebase Hosting.
+Pushing to `main` runs [.github/workflows/deploy.yml](.github/workflows/deploy.yml): it builds the site and deploys `dist/` to Firebase Hosting.
 Pull requests get a 7-day preview link. If the content has errors the build fails and nothing is deployed.
 
 One-time setup in the GitHub repository (Settings → Secrets and variables → Actions):
@@ -56,16 +56,16 @@ Things that happen without any editing:
 - `?v=<hash>` on CSS and JS changes with their content, so they can be cached forever.
 
 Front-end details: cross-document View Transitions, speculation-rules prerendering, scroll-driven progress bar, IntersectionObserver reveals,
-a Ctrl/⌘ K search palette over `search-index.json`. All motion is turned off under `prefers-reduced-motion`, and all content stays readable without JavaScript.
+a Ctrl/⌘ K search palette over `search-index.json`. All motion is turned off under `prefers-reduced-motion` and all content stays readable without JavaScript.
 
 Keeping it light (the home page is about 660 KB on a laptop and 930 KB on a phone, most of it photos that load as you scroll):
 
-- Event photos have `-400`, `-600` and `-800` copies beside them, and every `sizes` hint matches the real width of its card, so each
+- Event photos have `-400`, `-600` and `-800` copies beside them and every `sizes` hint matches the real width of its card, so each
   screen downloads the smallest copy that still looks sharp. Phones with 3× screens are given about 2.4× sharpness, which nobody can tell apart.
 - `inter-latin.woff2` is trimmed to what the site uses (weights 400 to 900, upright, Latin): 84 KB instead of 170 KB. To redo it from a
   fresh Inter download: `fonttools varLib.instancer Inter.woff2 wght=400:900 slnt=0`, then `pyftsubset` with `--flavor=woff2`.
 - Photos linked from Google Drive are downloaded while building, at 400, 600, 800 and 1200 px from Google's own resizer
-  (WebP, or JPEG at quality 80 when the original is a PNG without transparency), and served from the site like any other file.
+  (WebP or JPEG at quality 80 when the original is a PNG without transparency) and served from the site like any other file.
   Nothing loads from Drive in the visitor's browser. Each copy's name carries a hash of its bytes, so a changed photo gets a new URL.
 - The stylesheet is minified at build time; the HTML, CSS and JS are each 9 to 13 KB once Firebase compresses them.
 - Animation loops sleep when nothing moves: the initiatives carousel stops its frame loop while held, off screen or in a hidden tab.

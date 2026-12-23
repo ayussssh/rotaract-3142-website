@@ -40,7 +40,7 @@ function write(rel, contents) {
 }
 
 function searchIndex(data) {
-    const {site, events, team, resources, posts, faqs, quiz, about, clubs} = data;
+    const {site, events, team, resources, posts, faqs, quiz, about, clubs, partners} = data;
     const upcoming = events.calendar.filter(e => compareDates(e.end ?? e.start, today()) >= 0);
     const entries = [
         {t: "Home", s: site.tagline, u: "/", y: "Page", g: "Pages", w: 1},
@@ -49,6 +49,7 @@ function searchIndex(data) {
         {t: "Core team", s: team.current ? `${team.current.name} · ${team.current.yearLabel}` : "District council", u: "/team", y: "Page", g: "Pages", q: true, k: "council drr board members leadership"},
         {t: "Resources", s: "Pranali, toolkit, Connect 3142, brand assets", u: "/resources", y: "Page", g: "Pages", k: "downloads drive links documents logo"},
         quiz.length ? {t: "Rotaract quiz", s: `Test your knowledge: ${quiz.length} questions`, u: "/quiz", y: "Page", g: "Pages", k: "quiz test questions trivia knowledge learn"} : null,
+        partners.length ? {t: "Our partners", s: "Brands that have backed the district", u: "/partners", y: "Page", g: "Pages", k: "partners sponsors brands sponsorship " + partners.map(p => p.name).join(" ")} : null,
         posts.length ? {t: "Stories", s: "Blogs by our Rotaractors", u: "/blogs", y: "Page", g: "Pages", k: "blogs articles"} : null,
         {t: "Contact", s: site.contact.email, u: "/contact", y: "Page", g: "Pages", q: true, k: "email instagram linkedin reach"},
         {t: "Join Rotaract", s: "Who can join and how", u: "/join", y: "Page", g: "Pages", q: true, k: "membership become member age eligibility faq"},
@@ -134,6 +135,7 @@ export async function build({check = false, quiet = false} = {}) {
         ["/team", "team.html", pages.teamPage(ctx)],
         ["/resources", "resources.html", pages.resourcesPage(ctx)],
         data.quiz.length ? ["/quiz", "quiz.html", pages.quizPage(ctx)] : null,
+        data.partners.length ? ["/partners", "partners.html", pages.partnersPage(ctx)] : null,
         data.posts.length ? ["/blogs", "blogs.html", pages.blogsPage(ctx)] : null,
         ["/contact", "contact.html", pages.contactPage(ctx)],
         ["/join", "join.html", pages.joinPage(ctx)],
