@@ -33,10 +33,27 @@ function copyDir(from, to, skip = () => false) {
     return count;
 }
 
+// BASE_PATH=/repo-name serves the site from a sub-folder (GitHub Pages project sites). Empty on the real domain.
+const BASE = (process.env.BASE_PATH || "").replace(/\/+$/, "");
+
+// Prefixes root paths ("/about", "/media/...") with BASE. Full URLs ("https://", "//") are left alone.
+function rebase(rel, text) {
+    const root = /(^|[\s,])\/(?!\/)/g;
+    const css = s => s.replace(/url\((["']?)\/(?!\/)/g, `url($1${BASE}/`);
+    if (rel.endsWith(".html")) return css(text)
+        .replace(/(\s(?:href|src|data-src|action|poster)=")\/(?!\/)/g, `$1${BASE}/`)
+        .replace(/(\s(?:srcset|data-srcset|imagesrcset)=")([^"]*)"/g, (_, attr, list) => `${attr}${list.replace(root, `$1${BASE}/`)}"`);
+    if (rel.endsWith(".css")) return css(text);
+    if (rel.endsWith(".js")) return text.replace(/(fetch\(["']|href=")\/(?!\/)/g, `$1${BASE}/`);
+    if (rel === "search-index.json") return text.replace(/"u":"\/(?!\/)/g, `"u":"${BASE}/`);
+    if (rel === "site.webmanifest") return text.replace(/"\/(?!\/)/g, `"${BASE}/`);
+    return text;
+}
+
 function write(rel, contents) {
     const file = path.join(OUT, rel);
     fs.mkdirSync(path.dirname(file), {recursive: true});
-    fs.writeFileSync(file, String(contents));
+    fs.writeFileSync(file, BASE ? rebase(rel, String(contents)) : String(contents));
 }
 
 function searchIndex(data) {
