@@ -167,9 +167,8 @@ const FAN_ROW = {l: 8, m: 6, s: 4};
 /**
  * Portraits as prints on a desk: they fan out as the section scrolls in and any of them can be dragged on top.
  * Everyone with a photo is shown, in as many rows as the screen needs (rows split as evenly as possible).
- * The first person of each row sits in its middle, the next ones alternate left and right, so the first member
- * of the list is in the middle of the top row. Each print lies on the one to its left, covering only that one's
- * right edge, so every name (which starts at the left) stays readable.
+ * People are placed in list order: left to right along a row, then on to the next row.
+ * Each print lies on the one to its left, covering only that one's right edge, so every name (which starts at the left) stays readable.
  * decorative: the same people are listed right below (Team page), so screen readers skip the photos.
  */
 export function teamFan(members, {decorative = false, label = "The core team"} = {}) {
@@ -183,7 +182,6 @@ export function teamFan(members, {decorative = false, label = "The core team"} =
         for (let row = 0, start = 0; row < rows; row++) {
             const count = base + (row < extra ? 1 : 0);
             Array.from({length: count}, (_, j) => j - (count - 1) / 2)
-                .sort((a, b) => Math.abs(a) - Math.abs(b) || a - b)
                 .forEach((t, k) => { spots[start + k] = {t, row, z: 100 - row * 20 + Math.round(t * 2)}; });
             start += count;
         }
