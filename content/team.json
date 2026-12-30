@@ -11,22 +11,22 @@
       "year": "2026-27",
       "name": "Council 59",
       "members": [
-        { "name": "Himanshu Dapurkar", "prefix": "PHF Rtr. Rtn.", "role": "District Rotaract Representative", "group": "Leadership", "photo": "media/team/himanshu-dapurkar.webp", "linkedin": "", "instagram": "" },
-        { "name": "Jitesh Bhatia", "prefix": "Rtr.", "role": "Immediate Past District Rotaract Representative", "group": "Leadership", "photo": "media/team/jitesh-bhatia.webp", "linkedin": "", "instagram": "" },
-        { "name": "Ramiya Pillai", "prefix": "Rtr.", "role": "Deputy DRR & Zonal Chair", "group": "Leadership", "photo": "media/team/ramiya-pillai.webp", "linkedin": "", "instagram": "" },
-        { "name": "Shraddha Purohit", "prefix": "Rtr.", "role": "District Secretary", "group": "Leadership", "photo": "media/team/shraddha-purohit.webp", "linkedin": "", "instagram": "" },
-        { "name": "Rohan Solanki", "prefix": "Rtr.", "role": "District Finance Chair", "group": "Leadership", "photo": "media/team/rohan-solanki.webp", "linkedin": "", "instagram": "" },
-        { "name": "Abhishek Pandey", "prefix": "Rtr.", "role": "District Sergeant-at-Arms", "group": "Operations", "photo": "media/team/abhishek-pandey.webp", "linkedin": "", "instagram": "" },
-        { "name": "Kingshuk Mazumder", "prefix": "Rtr.", "role": "District Training, Revival & Sustenance Chair", "group": "Operations", "photo": "media/team/kingshuk-mazumder.webp", "linkedin": "", "instagram": "" },
-        { "name": "Aakash Vichare", "prefix": "Rtr.", "role": "District Avenues 1 Chair", "group": "Avenues", "photo": "media/team/aakash-vichare.webp", "linkedin": "", "instagram": "" },
-        { "name": "Omkar Kadam", "prefix": "Rtr.", "role": "District Avenues 2 Chair", "group": "Avenues", "photo": "media/team/omkar-kadam.webp", "linkedin": "", "instagram": "" },
-        { "name": "Hrishikesh Bhagwat", "prefix": "Rtr.", "role": "District Avenues 3 Chair", "group": "Avenues", "photo": "media/team/hrishikesh-bhagwat.webp", "linkedin": "", "instagram": "" },
-        { "name": "Sagar Mulchandani", "prefix": "Rtr.", "role": "District Corporate Communications Chair", "group": "Communications", "photo": "media/team/sagar-mulchandani.webp", "linkedin": "", "instagram": "" },
-        { "name": "Pratik Vidwans", "prefix": "PHF Rtr. Rtn.", "role": "District PIS & Alumni Relations Chair", "group": "Communications", "photo": "media/team/pratik-vidwans.webp", "linkedin": "", "instagram": "" },
-        { "name": "Trushank Pilankar", "prefix": "Rtr.", "role": "District Digital Communications Chair", "group": "Communications", "photo": "media/team/trushank-pilankar.webp", "linkedin": "", "instagram": "" },
-        { "name": "Akshata Singh", "prefix": "Rtr.", "role": "District Social Media and Content Chair", "group": "Communications", "photo": "media/team/akshata-singh.webp", "linkedin": "", "instagram": "" },
-        { "name": "Sayuj Raju", "prefix": "Rtr.", "role": "District Administration Chair", "group": "Operations", "photo": "media/team/sayuj-raju.webp", "linkedin": "", "instagram": "" },
-        { "name": "Siddhesh Naik", "prefix": "Rtr.", "role": "District Information Technology Chair", "group": "Operations", "photo": "media/team/siddhesh-naik.webp", "linkedin": "", "instagram": "" }
+        { "name": "Himanshu Dapurkar", "prefix": "PHF Rtr. Rtn.", "role": "District Rotaract Representative", "group": "Leadership", "photo": "media/team/himanshu-dapurkar.webp", "linkedin": "", "instagram": "", "email": "drrhimanshudapurkar3142@gmail.com" },
+        { "name": "Jitesh Bhatia", "prefix": "Rtr.", "role": "Immediate Past District Rotaract Representative", "group": "Leadership", "photo": "media/team/jitesh-bhatia.webp", "linkedin": "", "instagram": "", "email": "rtrjiteshbhatia@gmail.com" },
+        { "name": "Ramiya Pillai", "prefix": "Rtr.", "role": "Deputy DRR & Zonal Chair", "group": "Leadership", "photo": "media/team/ramiya-pillai.webp", "linkedin": "", "instagram": "", "email": "rtr.ramiyapillai@gmail.com" },
+        { "name": "Shraddha Purohit", "prefix": "Rtr.", "role": "District Secretary", "group": "Leadership", "photo": "media/team/shraddha-purohit.webp", "linkedin": "", "instagram": "", "email": "rtrshraddhapurohit@gmail.com" },
+        { "name": "Rohan Solanki", "prefix": "Rtr.", "role": "District Finance Chair", "group": "Leadership", "photo": "media/team/rohan-solanki.webp", "linkedin": "", "instagram": "", "email": "rtr.rohanjs@gmail.com" },
+        { "name": "Abhishek Pandey", "prefix": "Rtr.", "role": "District Sergeant-at-Arms", "group": "Operations", "photo": "media/team/abhishek-pandey.webp", "linkedin": "", "instagram": "", "email": "abhishekpandey8686@gmail.com" },
+        { "name": "Kingshuk Mazumder", "prefix": "Rtr.", "role": "District Training, Revival & Sustenance Chair", "group": "Operations", "photo": "media/team/kingshuk-mazumder.webp", "linkedin": "", "instagram": "", "email": "trs.kingshukmazumder@gmail.com" },
+        { "name": "Aakash Vichare", "prefix": "Rtr.", "role": "District Avenues 1 Chair", "group": "Avenues", "photo": "media/team/aakash-vichare.webp", "linkedin": "", "instagram": "", "email": "rtr.aakashvichare@gmail.com" },
+        { "name": "Omkar Kadam", "prefix": "Rtr.", "role": "District Avenues 2 Chair", "group": "Avenues", "photo": "media/team/omkar-kadam.webp", "linkedin": "", "instagram": "", "email": "rtr.omkarkadam.rcsnm@gmail.com" },
+        { "name": "Hrishikesh Bhagwat", "prefix": "Rtr.", "role": "District Avenues 3 Chair", "group": "Avenues", "photo": "media/team/hrishikesh-bhagwat.webp", "linkedin": "", "instagram": "", "email": "hrishib101@gmail.com" },
+        { "name": "Sagar Mulchandani", "prefix": "Rtr.", "role": "District Corporate Communications Chair", "group": "Communications", "photo": "media/team/sagar-mulchandani.webp", "linkedin": "", "instagram": "", "email": "sagar.mulchandani1310@gmail.com" },
+        { "name": "Pratik Vidwans", "prefix": "PHF Rtr. Rtn.", "role": "District PIS & Alumni Relations Chair", "group": "Communications", "photo": "media/team/pratik-vidwans.webp", "linkedin": "", "instagram": "", "email": "prt.vidwansbrothers7030@gmail.com" },
+        { "name": "Trushank Pilankar", "prefix": "Rtr.", "role": "District Digital Communications Chair", "group": "Communications", "photo": "media/team/trushank-pilankar.webp", "linkedin": "", "instagram": "", "email": "rtr.trushank.pilankar@gmail.com" },
+        { "name": "Akshata Singh", "prefix": "Rtr.", "role": "District Social Media and Content Chair", "group": "Communications", "photo": "media/team/akshata-singh.webp", "linkedin": "", "instagram": "", "email": "rtr.akshata.zone1@gmail.com" },
+        { "name": "Sayuj Raju", "prefix": "Rtr.", "role": "District Administration Chair", "group": "Operations", "photo": "media/team/sayuj-raju.webp", "linkedin": "", "instagram": "", "email": "rtr.sayujraju@gmail.com" },
+        { "name": "Siddhesh Naik", "prefix": "Rtr.", "role": "District Information Technology Chair", "group": "Operations", "photo": "media/team/siddhesh-naik.webp", "linkedin": "", "instagram": "", "email": "rtrsiddheshnaik@gmail.com" }
       ]
     }
   ],
@@ -39,10 +39,10 @@
     { "year": "2023-24", "name": "Sushmita Valecha", "prefix": "Rtr. Rtn." },
     { "year": "2022-23", "name": "Adil Khan", "prefix": "Rtr." },
     { "year": "2021-22", "name": "Rahesh Donny", "prefix": "Rtr. Rtn." },
-    { "year": "2020-21", "name": "Amit Lad", "prefix": "PDRR" },
-    { "year": "2019-20", "name": "Nikita Ghamande Mhatre", "prefix": "PDRR" },
-    { "year": "2018-19", "name": "Shardul Gavaskar", "prefix": "PDRR" },
-    { "year": "2017-18", "name": "Nikhil Lokhande", "prefix": "PDRR" },
-    { "year": "2016-17", "name": "Kaustav Ghosh", "prefix": "PDRR" }
+    { "year": "2020-21", "name": "Amit Lad", "prefix": "Rtr." },
+    { "year": "2019-20", "name": "Nikita Ghamande Mhatre", "prefix": "Rtr." },
+    { "year": "2018-19", "name": "Shardul Gavaskar", "prefix": "Rtr." },
+    { "year": "2017-18", "name": "Nikhil Lokhande", "prefix": "Rtr." },
+    { "year": "2016-17", "name": "Kaustav Ghosh", "prefix": "Rtr." }
   ]
 }

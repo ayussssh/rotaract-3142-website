@@ -445,7 +445,6 @@ ${ctaPanel(ctx, {title: "Be part of the *next one*."})}
 export function teamPage(ctx) {
     const {team, site} = ctx.data;
     const council = team.current;
-    const usedGroups = council ? team.groups.filter(g => council.members.some(m => m.group === g)) : [];
     const past = team.councils.slice(1);
     const body = html`
 ${pageHero(ctx, {
@@ -458,8 +457,7 @@ ${pageHero(ctx, {
     })}
 ${council ? html`<section class="section section--paper">
   <div class="container">
-    ${usedGroups.length > 1 ? filterChips("group", usedGroups, "Filter the team by portfolio") : ""}
-    <div class="grid grid--4 tgrid" data-filter-list="group">${council.members.map((m, i) => teamCard(m, i))}</div>
+    <div class="grid grid--4 tgrid">${council.members.map((m, i) => teamCard(m, i))}</div>
   </div>
 </section>` : ""}
 ${team.drrs.length ? html`<section class="section section--ink">

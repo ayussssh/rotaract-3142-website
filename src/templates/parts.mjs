@@ -211,16 +211,17 @@ export function teamCard(member, i, {featured = false} = {}) {
     const links = [
         member.linkedin && {url: member.linkedin, kind: "LinkedIn"},
         member.instagram && {url: member.instagram, kind: "Instagram"},
-        member.email && {url: `mailto:${member.email}`, kind: "Email"},
     ].filter(Boolean);
+    // Email sits right after the name as a small icon
+    const mail = member.email ? html` <a class="tcard__mail" href="${safeUrl(`mailto:${member.email}`)}" aria-label="Email ${member.name}" title="${member.email}">${icon("mail", {size: 15})}</a>` : "";
     return html`<article class="tcard${featured ? " tcard--featured" : ""}" data-group="${member.group}" data-reveal style="--i:${i % 4}">
   <div class="tcard__photo">
     ${member.photo ? img(member.photo, {alt: `${member.prefix} ${member.name}`.trim(), sizes: featured ? "(min-width: 1024px) 30vw, 90vw" : "(min-width: 1024px) 22vw, (min-width: 640px) 30vw, 46vw"}) : html`<span class="tcard__initials" aria-hidden="true">${initials(member.name)}</span>`}
   </div>
   <div class="tcard__body">
-    <h3 class="tcard__name">${member.prefix ? html`<span class="tcard__prefix">${member.prefix}</span> ` : ""}${member.name}</h3>
+    <h3 class="tcard__name">${member.prefix ? html`<span class="tcard__prefix">${member.prefix}</span> ` : ""}${member.name}${mail}</h3>
     <p class="tcard__role">${member.role}</p>
-    ${links.length ? html`<div class="tcard__links">${links.map(l => html`<a href="${safeUrl(l.url)}"${linkAttrs(l.url)} aria-label="${member.name} on ${l.kind}">${icon(l.kind === "Email" ? "mail" : socialIcon(l.kind), {size: 16})}</a>`)}</div>` : ""}
+    ${links.length ? html`<div class="tcard__links">${links.map(l => html`<a href="${safeUrl(l.url)}"${linkAttrs(l.url)} aria-label="${member.name} on ${l.kind}">${icon(socialIcon(l.kind), {size: 16})}</a>`)}</div>` : ""}
   </div>
 </article>`;
 }

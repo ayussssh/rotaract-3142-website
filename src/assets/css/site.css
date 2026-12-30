@@ -857,6 +857,8 @@ html:not(.js) .book__page--left, html:not(.js) .book__face--back, html:not(.js) 
 .tcard__name { font-size: 1.12rem; font-weight: 650; letter-spacing: -.02em; line-height: 1.25; }
 .tcard__prefix { font-weight: 500; color: var(--text-3); font-size: .9em; }
 .tcard__role { color: var(--text-2); font-size: .94rem; margin-top: 2px; }
+.tcard__mail { display: inline-flex; align-items: center; justify-content: center; width: 1.5em; height: 1.25em; margin-left: 1px; border-radius: 6px; vertical-align: top; color: var(--text-2); transition: background-color .3s, color .3s; }
+.tcard__mail:hover, .tcard__mail:focus-visible { background: var(--cran); color: #fff; }
 .tcard__links { display: flex; gap: 6px; margin-top: 10px; }
 .tcard__links a { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--text-2); transition: background-color .3s, color .3s; }
 .tcard__links a:hover { background: var(--cran); color: #fff; box-shadow: none; }
